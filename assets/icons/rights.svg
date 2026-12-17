@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <!-- Center raised fist -->
+  <path d="M26 12c0-2 1.5-3.5 3.5-3.5h5c2 0 3.5 1.5 3.5 3.5v13H26V12zm-2 4h2v9h-2v-9zm14 0h2v9h-2v-9zm-14 11h16v12c0 3-2 5-5 5h-6c-3 0-5-2-5-5V27zm4 19h8v10h-8V46z"/>
+  <!-- Left raised fist -->
+  <path d="M8 24c0-1.5 1.2-2.8 2.8-2.8h4.4c1.6 0 2.8 1.3 2.8 2.8v9H8v-9zm0 11h10v9c0 2.2-1.5 3.8-3.8 3.8H11.8C9.5 47.8 8 46.2 8 44v-9zm2 14h6v7h-6v-7z"/>
+  <!-- Right raised fist -->
+  <path d="M46 24c0-1.5 1.2-2.8 2.8-2.8h4.4c1.6 0 2.8 1.3 2.8 2.8v9H46v-9zm0 11h10v9c0 2.2-1.5 3.8-3.8 3.8h-2.4C47.5 47.8 46 46.2 46 44v-9zm2 14h6v7h-6v-7z"/>
+</svg>

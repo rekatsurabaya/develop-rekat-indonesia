@@ -1,0 +1,913 @@
+{
+  "data": {
+    "status": 200,
+    "data": {
+      "contentId": 28,
+      "contentName": "Get To Know Your Rights",
+      "hasChild": true,
+      "childs": [
+        {
+          "contentId": 97,
+          "contentName": "Rights of people affected by TB",
+          "hasChild": true,
+          "childs": [
+            {
+              "contentId": 29,
+              "contentName": "Right to life",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "life",
+                  "title": "Right to life",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the inherent right to life. This includes the right to life-saving health care for tuberculosis.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761131/gnilkwzyf6dy0dcpeask.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 30,
+              "contentName": "Right to dignity",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "dignity",
+                  "title": "Right to dignity",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to be treated with dignity and respect. This includes being treated as an autonomous individual with agency and inherent worth.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761253/urqufuyv8jpevvhxtwcl.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 31,
+              "contentName": "Right to health",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "health",
+                  "title": "Right to health",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>This includes the right to available, accessible, acceptable and high quality health care for tuberculosis, as an integral component of universal health coverage race, religion, sex, sexual orientation or any other status, including for people detained by the State.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761294/qbv5uuoz8lfrai7latyf.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 32,
+              "contentName": "Right to freedom from torture and other cruel, inhuman or degrading treatment",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "freedom",
+                  "title": "Right to freedom from torture and other cruel, inhuman or degrading treatment",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to be free from torture and other cruel, inhuman or degrading treatment or punishment.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761412/vpxf64tp5ntyenkliclj.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 33,
+              "contentName": "Right to equality and freedom from discrimination",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "movement",
+                  "title": "Right to equality and freedom from discrimination",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis is equal before the law and entitled, without any discrimination, to the equal protection of the law and to be free from all forms of discrimination on any ground.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761446/nyxokj2rmck13er3mjap.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 34,
+              "contentName": "Right to liberty and security of person",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "security",
+                  "title": "Right to liberty and security of person",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to liberty and security of person. No person with tuberculosis shall be deprived of their liberty except on such grounds and in accordance with such procedure as are established by law.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761482/obn2x8iqdpzbkcurru5z.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 35,
+              "contentName": "Freedom of movement",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "movement",
+                  "title": "Freedom of movement",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis lawfully within a territory of a State has the right to liberty of movement and freedom to choose their residence. Every person affected by tuberculosis is free to leave any country, including their own.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761902/hgusmlk9f6vvtkl5j9fg.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 36,
+              "contentName": "Right to privacy and family life",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "privacy",
+                  "title": "Right to privacy and family life",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right not to be subjected to arbitrary or unlawful interference with their privacy, family, home or correspondence, nor to unlawful attacks on their honor and reputation.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687761963/xtpwpa1c8utrpo5es3ne.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 37,
+              "contentName": "Right to confidentiality",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "confidential",
+                  "title": "Right to confidentiality",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to confidentiality in their personal health information and data. This means that revealing, sharing or transferring, electronically or otherwise, the personal health information or data of a person affected by tuberculosis.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687762069/pekzxlpk6kibrclnvgqa.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 38,
+              "contentName": "Right to information",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to information",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to seek, receive and impart information. This means information about tuberculosis infection and disease, including disease symptoms, tuberculosis medical research and health technology development, and prevention, testing and treatment services.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687762263/uabmx34w2tu5mfkxznsg.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 39,
+              "contentName": "Right to informed consent",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to informed consent",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to informed consent. This means respecting a person&rsquo;s autonomy, selfdetermination and dignity through voluntary health services delivery. It includes the right to informed consent&mdash;verbal or written, depending on the situation&mdash;to all forms of testing, treatment and medical research.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763645/hssur578yi3e6hsak1rn.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 40,
+              "contentName": "Right to education",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to education",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>People affected by tuberculosis have the right to free and compulsory primary education and access to secondary and higher, on non-discriminatory basis, including those with disabilites.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link:&nbsp;</p>\n\n<p><a href=\"https://shorturl.at/bnoU0\" onclick=\"window.open('https://shorturl.at/bnoU0', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763684/bthumutrwpuvxvjncmva.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 41,
+              "contentName": "Right to work",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595617/jz3ey0fn3bbcz70wouvh.png",
+                  "logo": "",
+                  "title": "Right to work",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to work, and no person with tuberculosis shall be held in slavery or servitude, or be subjected to forced or compulsory labor.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763715/eayunlfumfurk4dgnmmb.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 42,
+              "contentName": "Right to adequate food",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to adequate food",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to adequate food and to be free from hunger and malnutrition. This includes the right to have physical and economic access, at all times, to food that is sufficient, nutritionally adequate and safe.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763816/jcj340zfhtxwiufziqyd.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 43,
+              "contentName": "Right to housing",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to housing",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to adequate housing. This includes the right to affordable, accessible and habitable housing in an acceptable location, with security of tenure that guarantees legal protection against forced evictions, harassment and other threats.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763838/hi6ci8epvhkgeat1yvzx.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 44,
+              "contentName": "Right to water and sanitation",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to water and sanitation",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to water and sanitation. This includes the right to access safe drinking water and adequate sanitation services, without discrimination.&nbsp;</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763869/wxcbxai4lhvbl6mh58pd.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 45,
+              "contentName": "Right to social security",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to social security",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to social security and social insurance, including in the event of unemployment, disability, old age or another circumstance of loss of means of subsistence for reasons beyond their control.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687763994/h0dtehmk95ngrwpyst9k.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 46,
+              "contentName": "Right to freedom of expression",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to freedom of expression",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to freedom of expression. This right includes the freedom to hold opinions and to seek, receive and impart information.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687764781/b93lkk6ce5m5hoeqjatu.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 47,
+              "contentName": "Right to freedom of assembly and association",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595797/wv3avevdz9jc3of6jy0i.png",
+                  "logo": "",
+                  "title": "Right to freedom of assembly and association",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to freedom of peaceful assembly and association and with others. This includes the right to create, join and participate in non-governmental organizations and community groups.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687764066/cuezudiya2kbczzeruqf.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 48,
+              "contentName": "Right to participation",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595827/ok88yfjfwoocrpwvudgx.png",
+                  "logo": "",
+                  "title": "Right to participation",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to take part in public affairs, directly or through their organizations and freely chosen representatives.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687764888/aakd7yowxqrnvuqy2muk.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 49,
+              "contentName": "Right to justice and due process",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to justice and due process",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis charged with an administrative or criminal offence has the right to a fair and public hearing, without undue delay, by a competent, independent and impartial tribunal established by law, and to an effective, timely remedy when their rights are violated.&nbsp;</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687764918/iscper1ybef46c41fvka.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 50,
+              "contentName": "Right to enjoy the benefits of scientific progress (right to science)",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to enjoy the benefits of scientific progress (right to science)",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>Every person affected by tuberculosis has the right to enjoy the benefits of scientific progress and its application. &nbsp;This means every person affected by tuberculosis must be able to access scientific advancements, without discrimination, respecting and protecting indigenous peoples&rsquo; natural resources.</p>\n\n<p>Source: GCTA, StopTB Partnership</p>\n\n<p>Link: <a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687764982/jk7vmmy8fq1lksn6s1uz.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            },
+            {
+              "contentId": 2698,
+              "contentName": "Right to Life",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "",
+                  "logo": "",
+                  "title": "Right to Life",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "",
+                  "logoURL": "",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 97
+            }
+          ],
+          "contentList": [
+            {
+              "backgroundImage": "",
+              "logo": "bg-know-your-rights.png",
+              "title": "Rights of people affected by TB",
+              "shortDesc": "",
+              "longDesc": "",
+              "description": "<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+              "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757031/pyigdpvaslfxlyzsgxaq.jpg",
+              "infographics": {
+                "video": [],
+                "pdf": [],
+                "image": []
+              },
+              "sourceLabel": "",
+              "sourceURL": "",
+              "likeEnable": true,
+              "commentEnable": true
+            }
+          ],
+          "totalViews": 645,
+          "totalLikes": 0,
+          "totalComments": 0,
+          "parentId": 28
+        },
+        {
+          "contentId": 92,
+          "contentName": "State obligations under international and regional human rights law",
+          "hasChild": true,
+          "childs": [
+            {
+              "contentId": 93,
+              "contentName": "Obligation to respect",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595910/wbmlqhxoda06okbadizj.png",
+                  "logo": "",
+                  "title": "Obligation to respect",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>States must refrain from interfering with the enjoyment of the human rights of people affected by TB.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757866/unems0nopbvi1q1bmala.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 92
+            },
+            {
+              "contentId": 94,
+              "contentName": "Obligation to protect",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595927/rhidizxoq5ahyabbrcyk.png",
+                  "logo": "",
+                  "title": "Obligation to protect",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>States must take measures to prevent third parties, including nonState actors, such as private health care providers, private health insurance companies, pharmaceutical and diagnostic companies, and others, from interfering with the enjoyment of the rights of people affected by TB.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757916/xpqntaqjvpwfrmynpppr.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 92
+            },
+            {
+              "contentId": 95,
+              "contentName": "Obligation to fulfill",
+              "hasChild": false,
+              "childs": null,
+              "contentList": [
+                {
+                  "backgroundImage": "http://res.cloudinary.com/digz7clcj/image/upload/v1607595943/bh85a8furadrx8alaf4o.png",
+                  "logo": "",
+                  "title": "Obligation to fulfill",
+                  "shortDesc": "",
+                  "longDesc": "",
+                  "description": "<p>States must adopt legislative, administrative, budgetary, promotional and other measures, to the maximum of their available resources, towards the full realization of the rights of people affected by TB.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+                  "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757949/bkvybm1apqnhdfntlstk.jpg",
+                  "infographics": {
+                    "video": [],
+                    "pdf": [],
+                    "image": []
+                  },
+                  "sourceLabel": "",
+                  "sourceURL": "",
+                  "likeEnable": true,
+                  "commentEnable": true
+                }
+              ],
+              "totalViews": null,
+              "totalLikes": null,
+              "totalComments": null,
+              "parentId": 92
+            }
+          ],
+          "contentList": [
+            {
+              "backgroundImage": "",
+              "logo": "bg-know-your-rights.png",
+              "title": "State obligations under international and regional human rights law",
+              "shortDesc": "",
+              "longDesc": "",
+              "description": "<p>States have legal obligations established by international and regional human rights law to respect, protect and fulfil the human rights of people affected by TB, including the rights enshrined in this Declaration.</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf\" onclick=\"window.open('https://stoptb.org/assets/documents/communities/FINAL%20Declaration%20on%20the%20Right%20of%20People%20Affected%20by%20TB%2013.05.2019.pdf', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+              "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757078/xz4lfawrqvqng2csez1b.jpg",
+              "infographics": {
+                "video": [],
+                "pdf": [],
+                "image": []
+              },
+              "sourceLabel": "",
+              "sourceURL": "",
+              "likeEnable": true,
+              "commentEnable": true
+            }
+          ],
+          "totalViews": 645,
+          "totalLikes": 0,
+          "totalComments": 0,
+          "parentId": 28
+        },
+        {
+          "contentId": 96,
+          "contentName": "Non-state actor responsibilities under international and regional human rights law",
+          "hasChild": false,
+          "childs": null,
+          "contentList": [
+            {
+              "backgroundImage": "",
+              "logo": "bg-know-your-rights.png",
+              "title": "Non-state actor responsibilities under international and regional human rights law",
+              "shortDesc": "",
+              "longDesc": "",
+              "description": "<p>Non-state actors, including all kinds of business enterprises, such as private health care providers, private health insurance companies, pharmaceutical and diagnostic companies, and others, have the responsibility to respect the human rights of people affected by TB, including the rights enshrined in this Declaration</p>\n\n<p>Source: &nbsp;GCTA, StopTB Partnership</p>\n\n<p>Link:</p>\n\n<p><a href=\"https://shorturl.at/bnoU0\" onclick=\"window.open('https://shorturl.at/bnoU0', '_system'); return false;\">Declaration of the Rights of people affected by Tuberculosis</a></p>\n\n<p>&nbsp;</p>\n",
+              "logoURL": "https://res.cloudinary.com/digz7clcj/image/upload/v1687757133/ixytaanify8mgvctpnqb.jpg",
+              "infographics": {
+                "video": [],
+                "pdf": [],
+                "image": []
+              },
+              "sourceLabel": "",
+              "sourceURL": "",
+              "likeEnable": true,
+              "commentEnable": true
+            }
+          ],
+          "totalViews": 645,
+          "totalLikes": 0,
+          "totalComments": 0,
+          "parentId": 28
+        }
+      ],
+      "contentList": [
+        {
+          "backgroundImage": "",
+          "logo": "",
+          "title": "Get To Know Your Rights",
+          "shortDesc": "",
+          "longDesc": "",
+          "description": "",
+          "logoURL": "",
+          "infographics": {
+            "video": [],
+            "pdf": [],
+            "image": [
+              "https://res.cloudinary.com/digz7clcj/image/upload/v1695618521/vpbbw9llvxcrzzyxy5b6.jpg"
+            ]
+          },
+          "sourceLabel": "",
+          "sourceURL": "",
+          "likeEnable": true,
+          "commentEnable": true
+        }
+      ],
+      "totalViews": 645,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "parentId": 1
+    },
+    "message": "Content Heirarchy retrieved successfully",
+    "suggested_replies": null,
+    "dataSize": null
+  }
+}

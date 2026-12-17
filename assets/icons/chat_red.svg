@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="15.87" height="15.402" viewBox="0 0 15.87 15.402">
+  <g id="chaticon-orange" transform="translate(-3.5 -4.022)">
+    <path id="Path_1" data-name="Path 1" d="M11.8,4.022A7.575,7.575,0,0,0,4.78,14.455l.868,2.13a.465.465,0,0,1-.14.538L3.674,18.6a.465.465,0,0,0,.291.828h7.278A8.127,8.127,0,0,0,19.37,11.3a7.275,7.275,0,0,0-7.275-7.275Z" fill="#ff6300"/>
+    <rect id="Rectangle_1" data-name="Rectangle 1" width="6.514" height="0.931" rx="0.465" transform="translate(8.667 8.676)" fill="#fff"/>
+    <rect id="Rectangle_2" data-name="Rectangle 2" width="6.514" height="0.931" rx="0.465" transform="translate(8.667 11.002)" fill="#fff"/>
+    <rect id="Rectangle_3" data-name="Rectangle 3" width="6.514" height="0.931" rx="0.465" transform="translate(8.667 13.329)" fill="#fff"/>
+  </g>
+</svg>
