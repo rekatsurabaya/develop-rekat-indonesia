@@ -6,18 +6,19 @@ class ApiClient {
   late final Dio _dio;
   String? _authToken;
 
-  ApiClient({required this.config}) {
-    _dio = Dio(
-      BaseOptions(
-        baseUrl: config.baseUrl,
-        connectTimeout: const Duration(seconds: 3),
-        receiveTimeout: const Duration(seconds: 5),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      ),
-    );
+  ApiClient({required this.config, Dio? dio}) {
+    _dio = dio ??
+        Dio(
+          BaseOptions(
+            baseUrl: config.baseUrl,
+            connectTimeout: const Duration(seconds: 3),
+            receiveTimeout: const Duration(seconds: 5),
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+          ),
+        );
   }
 
   void setAuthToken(String? token) {

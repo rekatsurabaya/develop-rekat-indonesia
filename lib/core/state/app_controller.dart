@@ -31,8 +31,8 @@ class AppController extends ChangeNotifier {
   int tourStep = 0;
   bool ready = false;
 
-  AppController({EnvConfig config = EnvConfig.staging})
-      : repo = LaporRepository(api: ApiClient(config: config));
+  AppController({EnvConfig config = EnvConfig.staging, LaporRepository? repo})
+      : repo = repo ?? LaporRepository(api: ApiClient(config: config));
 
   AppRoute get currentRoute => _history.last;
 
