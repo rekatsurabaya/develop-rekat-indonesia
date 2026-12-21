@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'fakes.dart';
 
+export 'fakes.dart';
+
 MockLaporRepository buildRepo() => MockLaporRepository();
 
 Future<AppController> pumpScreen(
