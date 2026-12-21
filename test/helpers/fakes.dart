@@ -11,4 +11,5 @@ class FakeReportItem extends Fake implements ReportItem {}
 void registerFallbackValues() {
   registerFallbackValue(<String, dynamic>{});
   registerFallbackValue('');
+  registerFallbackValue(0);
 }

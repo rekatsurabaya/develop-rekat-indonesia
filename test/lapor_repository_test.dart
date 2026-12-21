@@ -136,4 +136,119 @@ void main() {
       expect(f.region, 'Bogor');
     });
   });
+
+  group('cabang API produksi', () {
+    late LaporRepository prod;
+
+    setUp(() {
+      prod = LaporRepository(
+        api: ApiClient(config: EnvConfig.production, dio: dio),
+      );
+    });
+
+    Response<dynamic> ok(dynamic data) => Response<dynamic>(
+          requestOptions: RequestOptions(path: 'x'),
+          data: {'status': 200, 'data': data},
+        );
+
+    void stubPost(Response<dynamic> response) {
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => response);
+    }
+
+    void stubPostThrow() {
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
+    }
+
+    test('fetchRegions memakai respons API saat sukses', () async {
+      stubPost(ok(['Aceh', 'Bali']));
+      expect(await prod.fetchRegions(), ['Aceh', 'Bali']);
+    });
+
+    test('fetchRegions fallback ke seed saat status bukan 200', () async {
+      stubPost(Response<dynamic>(
+        requestOptions: RequestOptions(path: 'x'),
+        data: {'status': 500},
+      ));
+      expect(await prod.fetchRegions(), isNotEmpty);
+    });
+
+    test('fetchRegions fallback ke seed saat request gagal', () async {
+      stubPostThrow();
+      expect(await prod.fetchRegions(), isNotEmpty);
+    });
+
+    test('fetchFacilities memakai respons API saat sukses', () async {
+      stubPost(ok([
+        {
+          'id': 7,
+          'name': 'RS API',
+          'region': 'Bali',
+          'district': 'Denpasar',
+          'latitude': '-8.6',
+          'longitude': '115.2',
+          'type': 'hospital',
+        },
+      ]));
+      final list = await prod.fetchFacilities(region: 'Bali');
+      expect(list.single.name, 'RS API');
+      expect(list.single.typeIcon, 'hospital');
+    });
+
+    test('fetchFacilities fallback ke seed saat gagal', () async {
+      stubPostThrow();
+      expect(await prod.fetchFacilities(), isNotEmpty);
+    });
+
+    test('fetchRightsContent memakai respons API saat sukses', () async {
+      stubPost(ok({
+        'contentId': 28,
+        'contentName': 'Hak',
+        'contentList': [
+          {'description': '<p>Isi hak</p>'},
+        ],
+        'childs': [],
+      }));
+      final node = await prod.fetchRightsContent(languageId: 1);
+      expect(node?.contentName, 'Hak');
+    });
+
+    test('fetchRightsContent fallback seed bahasa Indonesia', () async {
+      stubPostThrow();
+      final node = await prod.fetchRightsContent(languageId: 43);
+      expect(node, isNotNull);
+    });
+
+    test('fetchRightsContent fallback seed bahasa asing', () async {
+      stubPostThrow();
+      final node = await prod.fetchRightsContent(languageId: 2);
+      expect(node, isNotNull);
+    });
+
+    test('fetchInfoContent memakai respons API saat sukses', () async {
+      stubPost(ok({
+        'contentId': 51,
+        'contentName': 'Info',
+        'contentList': [
+          {'description': '<p>Isi info</p>'},
+        ],
+        'childs': [],
+      }));
+      final node = await prod.fetchInfoContent(languageId: 1);
+      expect(node?.contentName, 'Info');
+    });
+
+    test('fetchInfoContent fallback seed bahasa Indonesia', () async {
+      stubPostThrow();
+      final node = await prod.fetchInfoContent(languageId: 43);
+      expect(node, isNotNull);
+    });
+
+    test('fetchInfoContent fallback seed bahasa asing', () async {
+      stubPostThrow();
+      final node = await prod.fetchInfoContent(languageId: 2);
+      expect(node, isNotNull);
+    });
+  });
 }

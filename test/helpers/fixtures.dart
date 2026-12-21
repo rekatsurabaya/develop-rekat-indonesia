@@ -41,3 +41,21 @@ FacilityItem sampleFacility({
     typeIcon: typeIcon,
   );
 }
+
+CmsNode sampleCmsNode({
+  int contentId = 1,
+  String contentName = 'Judul',
+  String description = '<p>Deskripsi</p>',
+  String? logoUrl,
+  int totalLikes = 0,
+  List<CmsNode> childs = const [],
+}) {
+  return CmsNode(
+    contentId: contentId,
+    contentName: contentName,
+    descriptionHtml: description,
+    logoUrl: logoUrl,
+    totalLikes: totalLikes,
+    childs: childs,
+  );
+}
