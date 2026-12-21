@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lapor_tbc_flutter/core/config/env_config.dart';
 import 'package:lapor_tbc_flutter/core/data/lapor_repository.dart';
 import 'package:lapor_tbc_flutter/core/network/api_client.dart';
+import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fakes.dart';
