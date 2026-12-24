@@ -68,6 +68,47 @@ void main() {
     });
   });
 
+  group('notifikasi', () {
+    test('fetchNotifications kosong saat belum ada data', () async {
+      expect(await repo.fetchNotifications(), isEmpty);
+    });
+
+    test('submitReport menambahkan notifikasi otomatis', () async {
+      await repo.submitReport(
+        category: 'Hambatan Layanan',
+        facilityName: 'Puskesmas A',
+        region: 'Jakarta',
+        description: 'pertama',
+      );
+
+      final notifications = await repo.fetchNotifications();
+      expect(notifications.length, 1);
+      expect(notifications.first.title, 'Laporan terkirim');
+      expect(notifications.first.read, isFalse);
+    });
+
+    test('addNotification lalu fetchNotifications mengembalikan terbaru dulu',
+        () async {
+      await repo.addNotification(title: 'Satu', body: 'a');
+      await repo.addNotification(title: 'Dua', body: 'b');
+
+      final notifications = await repo.fetchNotifications();
+      expect(notifications.length, 2);
+      expect(notifications.first.title, 'Dua');
+    });
+
+    test('markNotificationRead menandai item tertentu sebagai terbaca',
+        () async {
+      await repo.addNotification(title: 'Satu', body: 'a');
+      final id = (await repo.fetchNotifications()).first.id;
+
+      await repo.markNotificationRead(id);
+
+      final notifications = await repo.fetchNotifications();
+      expect(notifications.single.read, isTrue);
+    });
+  });
+
   group('sesi', () {
     test('getSession null saat kosong', () async {
       expect(await repo.getSession(), isNull);

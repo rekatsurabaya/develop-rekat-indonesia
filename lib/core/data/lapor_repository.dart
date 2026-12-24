@@ -125,10 +125,51 @@ class ReportItem {
       );
 }
 
+class NotificationItem {
+  final String id;
+  final String title;
+  final String body;
+  final String createdAt;
+  final bool read;
+
+  NotificationItem({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.createdAt,
+    this.read = false,
+  });
+
+  NotificationItem copyWith({bool? read}) => NotificationItem(
+        id: id,
+        title: title,
+        body: body,
+        createdAt: createdAt,
+        read: read ?? this.read,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'body': body,
+        'createdAt': createdAt,
+        'read': read,
+      };
+
+  factory NotificationItem.fromJson(Map<String, dynamic> json) => NotificationItem(
+        id: json['id']?.toString() ?? '',
+        title: json['title']?.toString() ?? '',
+        body: json['body']?.toString() ?? '',
+        createdAt: json['createdAt']?.toString() ?? '',
+        read: json['read'] == true,
+      );
+}
+
 class LaporRepository {
   final ApiClient api;
   static const String _reportsStorageKey = 'lapor_tbc_local_reports';
   static const String _userStorageKey = 'lapor_tbc_user_session';
+  static const String _notificationsStorageKey = 'lapor_tbc_local_notifications';
 
   LaporRepository({required this.api});
 
@@ -293,7 +334,47 @@ class LaporRepository {
     final existing = prefs.getStringList(_reportsStorageKey) ?? [];
     existing.add(jsonEncode(item.toJson()));
     await prefs.setStringList(_reportsStorageKey, existing);
+
+    await addNotification(
+      title: 'Laporan terkirim',
+      body: 'Laporan "$category" di $facilityName telah tercatat.',
+    );
+
     return item;
+  }
+
+  Future<List<NotificationItem>> fetchNotifications() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getStringList(_notificationsStorageKey) ?? [];
+    return raw
+        .map((s) => NotificationItem.fromJson(jsonDecode(s) as Map<String, dynamic>))
+        .toList()
+        .reversed
+        .toList();
+  }
+
+  Future<void> addNotification({required String title, required String body}) async {
+    final item = NotificationItem(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      title: title,
+      body: body,
+      createdAt: DateTime.now().toIso8601String().substring(0, 16).replaceFirst('T', ' '),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    final existing = prefs.getStringList(_notificationsStorageKey) ?? [];
+    existing.add(jsonEncode(item.toJson()));
+    await prefs.setStringList(_notificationsStorageKey, existing);
+  }
+
+  Future<void> markNotificationRead(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    final existing = prefs.getStringList(_notificationsStorageKey) ?? [];
+    final updated = existing.map((s) {
+      final item = NotificationItem.fromJson(jsonDecode(s) as Map<String, dynamic>);
+      if (item.id != id) return s;
+      return jsonEncode(item.copyWith(read: true).toJson());
+    }).toList();
+    await prefs.setStringList(_notificationsStorageKey, updated);
   }
 
   Future<Map<String, String>?> getSession() async {

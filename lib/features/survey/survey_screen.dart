@@ -112,6 +112,10 @@ class _SurveyScreenState extends State<SurveyScreen> {
         }),
       );
       await prefs.setStringList(_storageKey, existing);
+      await widget.controller.repo.addNotification(
+        title: 'Survei terkirim',
+        body: 'Jawaban Anda untuk "${survey['title']}" telah tersimpan.',
+      );
       await _loadResponses();
       if (mounted) setState(() => _tabIndex = 1);
     }
