@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
 
 void main() {

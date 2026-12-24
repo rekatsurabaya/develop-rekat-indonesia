@@ -4,7 +4,6 @@ import 'package:lapor_tbc_flutter/features/auth/login_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
 
 void main() {

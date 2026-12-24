@@ -6,7 +6,6 @@ import 'package:lapor_tbc_flutter/features/profile/profile_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../helpers/fakes.dart';
 import '../helpers/pump.dart';
 
 void main() {
