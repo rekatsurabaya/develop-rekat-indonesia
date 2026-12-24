@@ -20,13 +20,14 @@ void main() {
     await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
     expect(find.text('Masukkan Nama Pengguna'), findsOneWidget);
     expect(find.text('Masukkan Kata Sandi'), findsOneWidget);
-    expect(find.text('Masuk'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Masuk'), findsOneWidget);
     expect(find.text('Forgot Password?'), findsOneWidget);
+    expect(find.text('Belum punya akun? Daftar'), findsOneWidget);
   });
 
   testWidgets('validasi nama kosong menampilkan snackbar', (tester) async {
     await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
-    await tester.tap(find.text('Masuk'));
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk'));
     await tester.pump();
     expect(find.text('Masukkan Nama Pengguna terlebih dahulu.'), findsOneWidget);
   });
@@ -50,11 +51,20 @@ void main() {
         await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
 
     await tester.enterText(find.byType(TextField).first, 'budi');
-    await tester.tap(find.text('Masuk'));
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk'));
     await tester.pumpAndSettle();
 
     verify(() => repo.saveSession(username: 'budi', role: 'Pengguna')).called(1);
     expect(controller.currentRoute, AppRoute.home);
+  });
+
+  testWidgets('tombol daftar membuka RegisterScreen', (tester) async {
+    await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
+
+    await tester.tap(find.text('Belum punya akun? Daftar'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Daftar Akun Baru'), findsOneWidget);
   });
 
   testWidgets('forgot password menampilkan snackbar', (tester) async {

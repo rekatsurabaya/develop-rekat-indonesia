@@ -25,9 +25,23 @@ void main() {
 
       expect(find.text('Profil pengguna'), findsOneWidget);
       expect(find.text('Masuk pengguna'), findsOneWidget);
+      expect(find.text('Kalender & Pengingat Obat'), findsOneWidget);
       expect(find.text('Syarat dan Ketentuan'), findsOneWidget);
       expect(find.text('Mengatur ulang'), findsOneWidget);
       expect(find.text('V: 1.0.10'), findsOneWidget);
+    });
+
+    testWidgets('baris kalender membuka CalendarScreen', (tester) async {
+      when(() => repo.getSession()).thenAnswer((_) async => null);
+      await pumpScreen(tester, (c) => SettingsScreen(controller: c), repo: repo);
+
+      await tester.tap(find.text('Kalender & Pengingat Obat'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Belum ada pengingat minum obat atau jadwal kontrol.\nTekan + untuk menambah.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('menampilkan username bila ada sesi', (tester) async {

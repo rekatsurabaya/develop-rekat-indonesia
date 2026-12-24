@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/lapor_shell.dart';
+import 'register_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   final AppController controller;
@@ -17,6 +18,20 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passCtrl = TextEditingController();
   bool _obscure = true;
   bool _loading = false;
+
+  Future<void> _openRegister() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => RegisterScreen(
+          repo: widget.controller.repo,
+          onRegistered: () async {
+            await widget.controller.refreshSession();
+            widget.controller.navigateTo(AppRoute.home);
+          },
+        ),
+      ),
+    );
+  }
 
   Future<void> _submit() async {
     if (_userCtrl.text.trim().isEmpty) {
@@ -48,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return LaporInnerScaffold(
       controller: widget.controller,
-      title: 'Pengaturan',
+      title: 'Masuk',
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -108,7 +123,16 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 8),
+          Center(
+            child: TextButton(
+              onPressed: _openRegister,
+              child: const Text(
+                'Belum punya akun? Daftar',
+                style: TextStyle(color: AppColors.coralRed, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(

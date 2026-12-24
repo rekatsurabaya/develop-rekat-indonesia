@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/lapor_shell.dart';
+import '../tools/calendar_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final AppController controller;
@@ -43,6 +44,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             ? 'Masuk pengguna'
                             : 'Akun: ${c.session!['username']}',
                         onTap: () => c.navigateTo(AppRoute.login),
+                      ),
+                      _row(
+                        icon: Icons.alarm,
+                        title: 'Kalender & Pengingat Obat',
+                        onTap: () => Navigator.of(context).push(
+                          MaterialPageRoute(builder: (_) => const CalendarScreen()),
+                        ),
                       ),
                       _row(
                         svg: 'assets/icons/terms.svg',
