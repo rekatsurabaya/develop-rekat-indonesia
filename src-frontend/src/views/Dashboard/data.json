@@ -1,0 +1,441 @@
+{
+	"children": [
+	  {
+		"colorCode": "Exploration Actions",
+		"children": [
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The designated TB treatment facility denied me TB treatment",
+				"attributes":{"percentage":"50%"},
+				"key": "The designated TB treatment facility denied me TB treatment",
+				"size": 50
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The health unit did not test me for HIV",
+				"attributes":{"percentage":"30%"},
+				"key": "The health unit did not test me for HIV",
+				"size": 30
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I have TB and my treatment center did not screen my household members",
+				"attributes":{"percentage":"12%"},
+				"key": "I have TB and my treatment center did not screen my household members",
+				"size": 12
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I am a TB patients and my treatment center did not screen my household members",
+				"attributes":{"percentage":"8%"},
+				"key": "I am a TB patients and my treatment center did not screen my household members",
+				"size": 8
+			  }
+			],
+			"name": "Availability",
+			"attributes":{
+				"percentage":"100%"
+			},
+			"key": "Availability",
+			"value": "Availability",
+			"size": 100
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Accessibility",
+			"attributes":{"percentage":"0%"},
+			"key": "Accessibility",
+			"value": "Availability",
+			"size": 0
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Acceptability",
+			"attributes":{"percentage":"0%"},
+			"key": "Acceptability",
+			"value": "Availability",
+			"size": 0
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Quality",
+			"attributes":{"percentage":"0%"},
+			"key": "Quality",
+			"value": "Availability",
+			"size": 0
+		  },{
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Support Services",
+			"attributes":{"percentage":"0%"},
+			"key": "Support Services",
+			"value": "Availability",
+			"size": 0
+		  },{
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Stigma",
+			"attributes":{"percentage":"0%"},
+			"key": "Stigma",
+			"value": "Availability",
+			"size": 0
+		  },{
+			"colorCode": "Exploration Actions",
+			"children": [
+  
+			],
+			"name": "Human rights",
+			"attributes":{"percentage":"0%"},
+			"key": "Human rights",
+			"value": "Availability",
+			"size": 0
+		  }
+		],
+		"name": "Screening rate",
+		"attributes":{
+			"percentage": "42%"
+		},
+		"key": "Screening rate",
+		"value": "Availability",
+		"size": 42
+	  },
+	  {
+		"colorCode": "Exploration Actions",
+		"children": [
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The health unit did not start me on TB treatment",
+				"attributes":{"percentage":"29%"},
+				"key": "The health unit did not start me on TB treatment",
+				"size": 29
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The health unit did not inform me of the result of the TB analysis.",
+				"attributes":{"percentage":"18%"},
+				"key": "The health unit did not inform me of the result of the TB analysis.",
+				"size": 18
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I have TB and my treatment center did not put my children who are below 15 or household members living with HIV on TB preventive treatment",
+				"attributes":{"percentage":"53%"},
+				"key": "I have TB and my treatment center did not put my children who are below 15 or household members living with HIV on TB preventive treatment",
+				"size": 53
+			  }
+			],
+			"name": "Availability",
+			"attributes":{"percentage":"41%"},
+			"key": "Availability",
+			"value": "Availability",
+			"size": 41
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name":  "I can't do the tuberculosis test, because my Health Unit is too far away. I'm weak, I can't reach the health unit",
+				"attributes":{"percentage":"56%"},
+				"key": "I can't do the tuberculosis test, because my Health Unit is too far away. I'm weak, I can't reach the health unit",
+				"size": 56
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I don't have a sponsor to support me in lifting and taking",
+				"attributes":{"percentage":"44%"},
+				"key": "I don't have a sponsor to support me in lifting and taking",
+				"size": 44
+			  }
+			],
+			"name": "Accessibility",
+			"attributes":{"percentage":"2%"},
+			"key": "Accessibility",
+			"value": "Availability",
+			"size": 2
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "There are only male health workers/doctors in my testing facility which makes me uncomfortable",
+				"attributes":{"percentage":"0%"},
+				"key": "There are only male health workers/doctors in my testing facility which makes me uncomfortable",
+				"size": 0
+			  }
+			],
+			"name": "Acceptability",
+			"attributes":{"percentage":"33%"},
+			"key": "Acceptability",
+			"value": "Availability",
+			"size": 33
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name":  "It has been more than 2 weeks since I tested for TB but I have not received the test results yet",
+				"attributes":{"percentage":"60%"},
+				"key": "It has been more than 2 weeks since I tested for TB but I have not received the test results yet",
+				"size": 60
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The TB testing facility I visited did not have an advanced nucleic acid based TB test such as GeneXpert or TruNat",
+				"attributes":{"percentage":"40%"},
+				"key": "The TB testing facility I visited did not have an advanced nucleic acid based TB test such as GeneXpert or TruNat",
+				"size": 40
+			  }
+			],
+			"name": "Quality",
+			"attributes":{"percentage":"21%"},
+			"key": "Quality",
+			"value": "Availability",
+			"size": 21
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"name": "Support services",
+			"children":[],
+			"attributes":{"percentage":"0%"},
+			"key": "Support services",
+			"value": "Availability",
+			"size": 0
+		  }
+		  ,
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "My family members are afraid of TB, so they don't want to be tested to confirm.",
+				"attributes":{"percentage":"67%"},
+				"key": "My family members are afraid of TB, so they don't want to be tested to confirm.",
+				"size": 67
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "During testing the health care workers at my health center use words and language when talking about me or my TB that makes me feel bad, guilty or disrespected",
+				"attributes":{"percentage":"33%"},
+				"key": "During testing the health care workers at my health center use words and language when talking about me or my TB that makes me feel bad, guilty or disrespected",
+				"size": 33
+			  }
+			],
+			"name": "Stigma",
+			"attributes":{"percentage":"3%"},
+			"key": "Stigma",
+			"value": "Availability",
+			"size": 3
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+  
+			"name": "Human rights",
+			"attributes":{"percentage":"0%"},
+			"key": "Human rights",
+			"value": "Availability",
+			"size": 0
+		  }
+		],
+		"name": "Testing rate",
+		"attributes":{
+			"percentage": "45%"
+		},
+		"key": "Testing rate",
+		"size": 45
+	  },
+	  {
+		"colorCode": "Exploration Actions",
+		"children": [
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The health unit does not treat Resistant TB",
+				"attributes":{"percentage":"100%"},
+				"key": "The health unit does not treat Resistant TB",
+				"size": 100
+			  }
+			],
+			"name": "Availability",
+			"key": "Availability",
+			"attributes":{"percentage":"2%"},
+			"value": "Availability",
+			"size": 2
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I am not able to take my treatment as my treatment facility assigned to me is very far away.",
+				"attributes":{"percentage":"29%"},
+				"key": "I am not able to take my treatment as my treatment facility assigned to me is very far away.",
+				"size": 29
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "My health unit does not have TB drugs",
+				"attributes":{"percentage":"68%"},
+				"key": "My health unit does not have TB drugs",
+				"size": 68
+			  },
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I was asked to pay for TB testing whereas the services are supposed to be free of cost",
+				"attributes":{"percentage":"3%"},
+				"key": "I was asked to pay for TB testing whereas the services are supposed to be free of cost",
+				"size": 3
+			  }
+			],
+			"name": "Accessibility",
+			"attributes":{"percentage":"65%"},
+			"key": "Accessibility",
+			"value": "Accessibility",
+			"size": 65
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "There are only male health workers/doctors in my treatment facility which makes me uncomfortable",
+				"attributes":{"percentage":"100%"},
+				"key": "There are only male health workers/doctors in my treatment facility which makes me uncomfortable",
+				"size": 100
+			  }
+			],
+			"name": "Acceptability",
+			"attributes":{"percentage":"1%"},
+			"key": "Acceptability",
+			"value": "Acceptability",
+			"size": 1
+		  }, 
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "I have drug side effect but my drug side effects are not being managed properly by my treatment facility",
+				"attributes":{"percentage":"100%"},
+				"key": "I have drug side effect but my drug side effects are not being managed properly by my treatment facility",
+				"size": 100
+			  }
+			],
+			"name": "Quality",
+			"attributes":{"percentage":"6%"},
+			"key": "Quality",
+			"value": "Quality",
+			"size": 6
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name":  "Nutritional support",
+				"attributes":{"percentage":"30%"},
+				"key": "Nutritional support",
+				"size": 30
+			  },	  {
+				"colorCode": "Exploration Actions",
+				"name": "Financial support",
+				"attributes":{"percentage":"23%"},
+				"key": "Financial support",
+				"size": 23
+			  },	  {
+				"colorCode": "Exploration Actions",
+				"name": "Psychosocial support",
+				"attributes":{"percentage":"36%"},
+				"key": "Psychosocial support",
+				"size": 36
+			  },	  {
+				"colorCode": "Exploration Actions",
+				"name": "Legal aid and literacy",
+				"attributes":{"percentage":"11%"},
+				"key": "Legal aid and literacy",
+				"size": 11
+			  }
+			],
+			"name": "Support services",
+			"attributes":{"percentage":"24%"},
+			"key": "Support services",
+			"value": "Availability",
+			"size": 24
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The health care workers have given me the medicines in the presence of many people.",
+				"attributes":{"percentage":"100%"},
+				"key": "The health care workers have given me the medicines in the presence of many people.",
+				"size": 100
+			  }
+			],
+			"name": "Stigma",
+			"attributes":{"percentage":"1%"},
+			"key": "Stigma",
+			"value": "Availability",
+			"size": 1
+		  },
+		  {
+			"colorCode": "Exploration Actions",
+			"children": [
+			  {
+				"colorCode": "Exploration Actions",
+				"name": "The hospital has not discharged me, even though I have completed 2 months of treatment",
+				"attributes":{"percentage":"80%"},
+				"key": "The hospital has not discharged me, even though I have completed 2 months of treatment",
+				"size": 80
+			  },{
+				"colorCode": "Exploration Actions",
+				"name": "I was denied treatment services because of my ethnicity/religion/gender/migrant",
+				"attributes":{"percentage":"20%"},
+				"key": "I was denied treatment services because of my ethnicity/religion/gender/migrant",
+				"size": 20
+			  }
+			],
+			"name": "Human rights",
+			"attributes":{"percentage":"1%"},
+			"key": "Human rights",
+			"value": "Availability",
+			"size": 1
+		  }
+		],
+		"name": "Treatment success rate",
+		"attributes":{
+			"percentage": "84%"
+		},
+		"key": "Treatment success rate",
+		"value": "Availability",
+		"size": 84
+	  }
+	],
+	"key": "",
+	"name": "",
+	"size": 198
+  }

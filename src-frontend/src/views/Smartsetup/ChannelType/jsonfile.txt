@@ -1,0 +1,3 @@
+{
+    "What is COVID-19":"Coronavirus disease (COVID-19) is an infectious disease caused by a newly dis"
+}

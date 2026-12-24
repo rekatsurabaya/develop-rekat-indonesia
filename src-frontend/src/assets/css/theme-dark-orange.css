@@ -1,0 +1,1943 @@
+[data-theme="darkorange"] {
+  --primary-grey: #444548;
+  --primary-bg-color: #1d2028;
+  --heading-font-family: "Rubik", sans-serif;
+  --color-white: #ffffff;
+  --body-font-family: "Roboto", sans-serif;
+  --primary-orange: #ef550a;
+}
+
+/* Login page style starts */
+
+[data-theme="darkorange"] .header,
+[data-theme="darkorange"] .footer,
+[data-theme="darkorange"] header.app-header,
+[data-theme="darkorange"] .sidebar {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .bgLogin {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .login-card {
+  background-color: var(--primary-grey) !important;
+  box-shadow: 8px 8px 20px rgba(6, 13, 48, 0.04) !important;
+  border-radius: 12px;
+}
+
+[data-theme="darkorange"] .login-card h1.coloryellow {
+  color: var(--color-white) !important;
+  font-family: var(--heading-font-family);
+}
+
+[data-theme="darkorange"] .login-card h1.coloryellow:after {
+  background-color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .login-card .input-group-text i {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .login-card input,
+[data-theme="darkorange"] .form-control,
+[data-theme="darkorange"] .form-control:focus {
+  border: none;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .login-card .btn-primary {
+  background-color: var(--primary-orange) !important;
+}
+
+/* Homepage style starts */
+
+[data-theme="darkorange"] .sidebar .nav-link.active {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .gototopbutton {
+  background-color: var(--primary-orange);
+}
+
+[data-theme="darkorange"] .dashboard-boxes .card .card-body {
+  background-color: var(--primary-grey) !important;
+}
+
+/* CLM Dashboard page style starts */
+
+[data-theme="darkorange"] .selectDropdown > div {
+  background-color: var(--primary-bg-color) !important;
+  border-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .issueRaiseDropdown > div {
+  background-color: #23282c !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .issueRaiseDropdown > div:first-child {
+  border: 1px solid #fff !important;
+}
+
+[data-theme="darkorange"] .css-dvua67-singleValue,
+[data-theme="darkorange"] .selectddholder .form-control {
+  color: var(--color-white);
+}
+
+[data-theme="darkorange"] ::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+[data-theme="darkorange"] .statboxtopsection {
+  background-color: var(--primary-orange);
+}
+
+[data-theme="darkorange"] .progdashboardgreen .nationalpdfmaindiv {
+  background-color: var(--primary-bg-color);
+}
+
+[data-theme="darkorange"] .statboxbottomsection {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .statsmonth,
+[data-theme="darkorange"] .statboxbottomsection .statboxnumbers,
+[data-theme="darkorange"] .statpercentage {
+  color: var(--color-white);
+}
+
+[data-theme="darkorange"] .mapdivholder .card,
+[data-theme="darkorange"] .disaggdivsection .disaggbody {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .card .card-header,
+[data-theme="darkorange"] #dropdown-map {
+  background-color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"]
+  .mapindchangeholder
+  .rs-picker-toggle.rs-btn.rs-btn-default {
+  border: none !important;
+}
+
+[data-theme="darkorange"] .repochallengemaindiv .progressbarcardsdiv.card {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .mapContainer
+  .tab-pane
+  .mapFilterContainer
+  .nav-tabs
+  .nav-link {
+  color: #000 !important;
+}
+
+[data-theme="darkorange"]
+  .mapContainer
+  .tab-pane
+  .mapFilterContainer
+  .nav-tabs
+  .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .chartswitchlink {
+  color: #000 !important;
+}
+
+[data-theme="darkorange"] .chartswitchlink.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .maplegend > div {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .maplegend .maplegendmain a {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white);
+}
+
+[data-theme="darkorange"] .app-body .natchartholder .card.bg-darkblue {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .natchartholder .highcharts-axis-title,
+[data-theme="darkorange"] .natchartholder .highcharts-axis-labels,
+[data-theme="darkorange"] .natchartholder .highcharts-axis-labels text,
+[data-theme="darkorange"] .natchartholder .highcharts-legend-item text,
+[data-theme="darkorange"] .highcharts-axis-labels text,
+[data-theme="darkorange"] .highcharts-axis-title,
+[data-theme="darkorange"] .highcharts-axis-labels,
+[data-theme="darkorange"] .highcharts-axis-labels text,
+[data-theme="darkorange"] .highcharts-legend-item text,
+[data-theme="darkorange"] .highcharts-data-label {
+  color: var(--color-white) !important;
+  fill: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .radialrow .highcharts-xaxis-labels span {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .disaggdivsection .progressbarsection {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .headersection {
+  color: var(--color-white) !important;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] a:empty {
+  display: none;
+}
+
+[data-theme="darkorange"] .charticonlinks button {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .charticonlinks button.active {
+  background: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .genderCard .progressbarsection {
+  background-color: var(--primary-grey) !important;
+  /* border: 1px solid #707070 !important; */
+  border-top: none !important;
+  border: none !important;
+}
+
+[data-theme="darkorange"] .agegrouprow .progressbarsection {
+  background-color: var(--primary-grey) !important;
+  border: 1px solid #707070 !important;
+  border-top: none !important;
+}
+
+[data-theme="darkorange"] .progressbartitlegrey {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .chart-wrapper .highcharts-title tspan {
+  color: var(--color-white) !important;
+  fill: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .ageGroupLoader .progressbarsection,
+[data-theme="darkorange"] .progressbarcardsdiv .challengesinglediv.age {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .progdashboardgreen #pdfSectionSix .statsnumberred {
+  background-color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .greenpathwaydiv,
+[data-theme="darkorange"] .progdashboardgreen #pdfSectionSix .greydivbg {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] #pdfSectionSix .bgwhite {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .natchartholder
+  .chart-wrapper
+  .highcharts-title
+  tspan {
+  color: var(--color-white) !important;
+  fill: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .circlechart + p {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .rd3t-label__title {
+  fill: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .redfooterdivbg {
+  border-top: 1px solid #707070;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .redfooterdivbg .color-white {
+  color: var(--color-white) !important;
+}
+
+/* Operational Dashboard page style starts */
+
+[data-theme="darkorange"] .operationaldbcard .tab-pane .card {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .operationaloverviewpage
+  .operationaldbcard
+  .bg-darkblue.border-0.h-400.card,
+[data-theme="darkorange"]
+  .operationaloverviewpage
+  .operationaldbcard
+  .bg-darkblue.border-0.card {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .operationaldbcard
+  .tab-pane
+  .card
+  .bg-darkblue.border-0.h-400.card,
+[data-theme="darkorange"]
+  .operationaldbcard
+  .tab-pane
+  .card
+  .bg-darkblue.border-0.card {
+  border: none !important;
+}
+
+[data-theme="darkorange"]
+  .operationalstatsboxcontainer.row
+  .card.bg-darkblue
+  h5.text-center {
+  color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"]
+  .operationalstatsboxcontainer.row
+  .card.bg-darkblue
+  .col-8 {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .main .nav-tabs .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border-right: 3px solid #fff !important;
+}
+
+/* Analytics page style starts */
+
+[data-theme="darkorange"] .analyticpage_maindiv .tab-content {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .analyticpage_maindiv
+  .nav-tabs
+  .nav-link:first-child {
+  border-right: 3px solid #fff !important;
+}
+
+[data-theme="darkorange"]
+  .analyticpage_maindiv
+  #dashboard-analysis
+  .card-header.analysisDrop,
+[data-theme="darkorange"] .analyticpage_maindiv .card-header.analysisDrop {
+  background-color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .analysisDrop .dropdown .dropdown-toggle.btn {
+  background-color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .analyticpage_maindiv .table thead th {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"]
+  .analyticpage_maindiv
+  .table-striped
+  tbody
+  tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .analyticpage_maindiv
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .react-bootstrap-table-pagination-total {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .analyticpage_maindiv #pageDropDown {
+  color: var(--color-white) !important;
+  /* border-color: #707070 !important;
+  background-color: var(--primary-bg-color) !important; */
+  border-radius: 1px !important;
+}
+
+[data-theme="darkorange"] .analyticpage_maindiv .pagination > li > a {
+  color: var(--color-white) !important;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .analyticpage_maindiv .pagination > .active > a {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .dexcelbtn {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .inbox .accordion .border-bottom.card .card-header {
+  background-color: var(--primary-orange) !important;
+  border: none !important;
+}
+
+[data-theme="darkorange"] .inbox .accordion .collapse .card-body {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .btn-outline-dark {
+  background-color: var(--primary-orange) !important;
+  border: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .inbox .bg-white {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .inbox .question.border label strong {
+  color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .inbox .question.border .form-control {
+  background-color: var(--primary-grey) !important;
+}
+
+/* Line List page style starts */
+
+[data-theme="darkorange"] .linelisttabsmainholder .nav-pills .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder .tab-content {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder .table thead th {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder #pageDropDown {
+  /* background-color: var(--primary-bg-color) !important; */
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .linelisttabsmainholder
+  .table-striped
+  tbody
+  tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .linelisttabsmainholder
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder .table-striped tbody i {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder .pagination > li > a {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .linelisttabsmainholder .pagination > .active > a {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .sidebar
+  .nav-dropdown.open
+  .nav-dropdown-items
+  .nav-link {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .sidebar
+  .nav-dropdown.open
+  .nav-dropdown-items
+  .nav-link.active {
+  background-color: var(--primary-bg-color) !important;
+}
+
+/* Setup page style starts */
+
+[data-theme="darkorange"] .sstab .nav-link {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .sstab.nav.nav-tabs .nav-link {
+  border-radius: 6px !important;
+}
+
+[data-theme="darkorange"] .sstab > li .nav-wedge,
+[data-theme="darkorange"] .sstab > li .nav-arrow {
+  display: none;
+}
+
+[data-theme="darkorange"] .sstab > li.active a,
+[data-theme="darkorange"] .sstab > li.active a:hover {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .clonedatatab {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .btn-link {
+  background: var(--primary-orange);
+}
+
+[data-theme="darkorange"] .sstabcontent .tab-pane .card-footer .btn {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] header.app-header .btn.btn-outline-light {
+  background-color: transparent !important;
+  border-color: var(--color-white) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .clonedatatab h5.text-white {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .css-151xaom-placeholder {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .btn-primary {
+  background-color: var(--primary-orange) !important;
+  border: var(--header-bg-color) !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .card-body .tab-content {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .pinnedsectiontitle {
+  color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .dropdown .dropdown-toggle.btn {
+  background-color: var(--primary-bg-color) !important;
+  border-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .tab-pane .card .sstab > li.active a,
+[data-theme="darkorange"] .sstab > li.active a:hover {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .tab-pane .card .sstab .nav-link {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .accordion .card .collapse {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .tab-content.whitebg {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .clonedatatab .btn-secondary {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .css-14ojxsb-control {
+  background-color: var(--primary-bg-color) !important;
+  border-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .nearmeTab .btn-light.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .nearmeTab button.btn-light {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] #mapList li.list-group-item.list-group-item-action {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .PhoneInputInput {
+  border: none;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .PhoneInputCountry {
+  background-color: transparent;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .css-bg1rzq-control,
+[data-theme="darkorange"] .css-1pcexqc-container {
+  background-color: var(--primary-bg-color) !important;
+  border: none;
+}
+
+[data-theme="darkorange"] .dropzone .dz-message {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] header.app-header .btn.btn-outline-light.logoutBtn i {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .justify-content-end.nav.nav-tabs
+  .nav-item
+  .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .justify-content-end.nav.nav-tabs
+  .nav-item
+  .nav-link {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .table-striped tbody tr:nth-of-type(even),
+[data-theme="darkorange"] .table-striped tbody tr:nth-of-type(odd) {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .table-striped thead tr {
+  background-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .table_react_bootstrap
+  .dropdown
+  .dropdown-toggle.btn {
+  background-color: var(--primary-grey) !important;
+  border-color: var(--primary-bg-color) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .modal-content {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .modal-body {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .modal-header {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] label.text-white,
+[data-theme="darkorange"] label,
+[data-theme="darkorange"] .form-control,
+[data-theme="darkorange"] .form-control-file,
+[data-theme="darkorange"] .demo-icon,
+[data-theme="darkorange"] .i-name {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .modal-header .btn-secondary {
+  background-color: transparent !important;
+  border: none !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .form-control {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .css-bg1rzq-control,
+[data-theme="darkorange"] .rolemgmtpage .css-1pcexqc-container {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .btn-primary {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .table thead th {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"]
+  .rolemgmtpage
+  .table-striped
+  tbody
+  tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .rolemgmtpage
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  color: var(--color-white) !important;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .table-striped tbody .btn-info {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage #pageDropDown {
+  color: var(--color-white) !important;
+  /* border-color: #707070 !important; */
+  /* background-color: var(--primary-grey) !important; */
+  border-radius: 1px !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .pagination > .active > a {
+  border-color: #707070 !important;
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border-radius: 1px !important;
+  border: 1px solid #707070 !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .pagination > li > a {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+/* Add User page style starts */
+
+[data-theme="darkorange"] .adduserpage .css-bg1rzq-control,
+[data-theme="darkorange"] .adduserpage .css-1pcexqc-container {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .btn-info {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .table thead th {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .table-striped tbody tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .adduserpage
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  color: var(--color-white) !important;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .table-striped tbody .btn-info {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .adduserpage #pageDropDown {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .pagination > li > a {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .adduserpage .pagination > .active > a {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+/* Community Broadcast page style starts */
+
+[data-theme="darkorange"]
+  .table_react_bootstrap.responsive_table.card-body
+  .css-bg1rzq-control,
+[data-theme="darkorange"]
+  .table_react_bootstrap.responsive_table.card-body
+  .css-1pcexqc-container {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .cmbroadcastpage thead tr {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .cmbroadcastpage #pageDropDown {
+  background-color: var(--primary-grey) !important;
+  border-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .cmbroadcastpage .pagination > li > a {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .cmbroadcastpage .page-item.active .page-link {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .cmbroadcastpage .btn-danger.disabled,
+[data-theme="darkorange"] .cmbroadcastpage .btn-danger:disabled,
+[data-theme="darkorange"] .cmbroadcastpage .btn-danger {
+  color: var(--color-white) !important;
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+}
+
+/* Configuration Map page style starts */
+
+[data-theme="darkorange"] .configmappage h4.color-white {
+  font-size: 14px;
+  margin-bottom: 0px;
+  font-weight: 400;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage .css-bg1rzq-control,
+[data-theme="darkorange"] .configmappage .css-1pcexqc-container {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage .btn-link {
+  color: var(--primary-orange) !important;
+  border: 1px solid var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .configmappage thead tr {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage #pageDropDown {
+  background-color: var(--primary-grey) !important;
+  border-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage .pagination > li > a {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage .page-item.active .page-link {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .configmappage .btn-primary {
+  background-color: var(--primary-orange) !important;
+  border-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .rs-check-item .rs-checkbox-checker > label {
+  color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .rs-check-item .rs-checkbox-checker > label {
+  color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .rs-checkbox .rs-checkbox-checker > label {
+  color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .selectDropdown {
+  border-radius: 10px;
+}
+
+[data-theme="darkorange"] .progressbarcardsdiv .challengesinglediv.male,
+[data-theme="darkorange"] .progressbarcardsdiv .challengesinglediv.female,
+[data-theme="darkorange"] .progressbarcardsdiv .challengesinglediv.age {
+  border: 1px solid #707070 !important;
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .sidebar .nav-link .nav-icon {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .app-header .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23ffffff' stroke-width='2.25' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+[data-theme="darkorange"] .app-header .navbar-brand img.navbar-brand-full {
+  margin-top: -2px;
+  background: #dfdfdf;
+}
+[data-theme="darkorange"] .serviceindsection .progressbarsection {
+  background-color: var(--primary-grey) !important;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+[data-theme="darkorange"] .sidebar .nav-link .nav-icon {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .app-header .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='%23ffffff' stroke-width='2.25' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+[data-theme="darkorange"] .app-header .navbar-brand img.navbar-brand-full {
+  margin-top: -2px;
+  background: #dfdfdf;
+}
+[data-theme="darkorange"] .serviceindsection .progressbarsection {
+  background-color: var(--primary-grey) !important;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+[data-theme="darkorange"] .main .serviceindpagemain .nav-tabs .nav-link {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .main .serviceindpagemain .nav-tabs .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border-right: 3px solid #fff !important;
+}
+
+[data-theme="darkorange"]
+  .demographicprofilepage
+  .card-body
+  .font-weight-bold.text-uppercase.text-truncate.mb-3 {
+  color: var(--primary-orange) !important;
+}
+
+[data-theme="darkorange"] .demographicprofilepage .card.bg-darkblue {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .demographicprofilepage .indname {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .demographicprofilepage .bg-cloudburst {
+  background: var(--primary-bg-color) !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .surveyindsection .progressbarsection {
+  background-color: var(--primary-grey) !important;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+[data-theme="darkorange"] .main .surveyindpagemain .nav-tabs .nav-link {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .main .surveyindpagemain .nav-tabs .nav-link.active {
+  background-color: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border-right: 3px solid #fff !important;
+}
+
+[data-theme="darkorange"] .serviceindbtnrow {
+  color: var(--color-white) !important;
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .serviceindbtnrow button,
+[data-theme="darkorange"]
+  .indprogressdiv
+  .serviceindbtnrow
+  button.btn-primary.btn-sm {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .serviceindbtnrow button.active,
+[data-theme="darkorange"]
+  .indprogressdiv
+  .serviceindbtnrow
+  button.btn-primary.btn-sm.active {
+  background: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border: 1px solid #fff !important;
+}
+
+[data-theme="darkorange"]
+  .serviceindsection
+  .indprogressdiv
+  .h-400
+  .fas.fa-info-circle {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .serviceindbtnrow .indicator-title {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .surveyindsection
+  .indprogressdiv
+  .h-400
+  .fas.fa-info-circle {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .app-body .surveyChartstab .card.bg-darkblue {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .app-body .surveyChartstab .serviceindbtnrow button,
+[data-theme="darkorange"]
+  .app-body
+  .surveyChartstab
+  .serviceindbtnrow
+  button.btn-primary.btn-sm {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .surveyChartstab .serviceindbtnrow button.active,
+[data-theme="darkorange"]
+  .surveyChartstab
+  .serviceindbtnrow
+  button.btn-primary.btn-sm.active {
+  background: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border: 1px solid #fff !important;
+}
+
+[data-theme="darkorange"] .surveyChartstab .fas.fa-info-circle {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .indicdiv {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .greydivbg {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .serviceindbtnrow .indicator-title {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .surveyindsection
+  .indprogressdiv
+  .h-400
+  .fas.fa-info-circle {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .app-body .surveyChartstab .card.bg-darkblue {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .app-body .surveyChartstab .serviceindbtnrow button,
+[data-theme="darkorange"]
+  .app-body
+  .surveyChartstab
+  .serviceindbtnrow
+  button.btn-primary.btn-sm {
+  background-color: var(--primary-grey) !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .surveyChartstab .serviceindbtnrow button.active,
+[data-theme="darkorange"]
+  .surveyChartstab
+  .serviceindbtnrow
+  button.btn-primary.btn-sm.active {
+  background: var(--primary-orange) !important;
+  color: var(--color-white) !important;
+  border: 1px solid #fff !important;
+}
+
+[data-theme="darkorange"] .surveyChartstab .fas.fa-info-circle {
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .indicdiv {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .greydivbg {
+  background-color: var(--primary-grey) !important;
+}
+/* Ubunye Intervention Survey Dark theme Change */
+
+[data-theme="darkorange"] .survey-container {
+  background: #444548 !important;
+}
+
+[data-theme="darkorange"] .survey-container .css-bg1rzq-control,
+[data-theme="darkorange"] .survey-container .css-1szy77t-control,
+[data-theme="darkorange"] .survey-container input,
+[data-theme="darkorange"] .survey-container .form-check {
+  background-color: #1d2028 !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .survey-container .css-16pqwjk-indicatorContainer {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .survey-save .btn-primary {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .survey-section {
+  color: #ef550a !important;
+}
+
+/* Live Dark theme smart setup changes */
+
+[data-theme="darkorange"] .sstab > li.active .nav-arrow,
+[data-theme="darkorange"]
+  .tab-pane
+  .card
+  .sstab.newsmarttab
+  > li.active
+  .nav-arrow {
+  border-left-color: #ef550a !important;
+  border-bottom-color: transparent !important;
+  border-right-color: transparent !important;
+  border-top-color: transparent !important;
+}
+
+[data-theme="darkorange"] .sstab.newsmarttab > li .nav-arrow,
+[data-theme="darkorange"] .sstab.newsmarttab > li .nav-wedge,
+[data-theme="darkorange"] .sstab.smartsetuptab > li .nav-arrow,
+[data-theme="darkorange"] .sstab.smartsetuptab > li .nav-wedge {
+  display: block !important;
+}
+
+[data-theme="darkorange"] .newsmarttab.sstab.nav.nav-tabs .nav-link,
+[data-theme="darkorange"] .smartsetuptab.sstab.nav.nav-tabs .nav-link {
+  border-radius: 0 !important;
+}
+
+[data-theme="darkorange"] .sstab > li .nav-wedge {
+  border-left-color: transparent !important;
+  border-bottom-color: #444548 !important;
+  border-right-color: #444548 !important;
+  border-top-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .sstab > li .nav-arrow {
+  border-color: var(--primary-bg-color) var(--primary-bg-color)
+    var(--primary-bg-color) #444548 !important;
+}
+
+[data-theme="darkorange"] .tab-pane .card .sstab.newsmarttab > li .nav-arrow {
+  border-color: #444548 #444548 #444548 var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .sstab > li.active .nav-wedge,
+[data-theme="darkorange"]
+  .tab-pane
+  .card
+  .newsmarttab.sstab
+  > li.active
+  .nav-wedge,
+[data-theme="darkorange"] .sstab > li.hover .nav-wedge {
+  border-left-color: transparent !important;
+  border-bottom-color: #ef550a !important;
+  border-right-color: #ef550a !important;
+  border-top-color: #ef550a !important;
+}
+
+.newsmarttab.nav-tabs .nav-link:hover,
+.smartsetuptab.nav-tabs .nav-link:hover {
+  isolation: auto !important;
+}
+
+[data-theme="darkorange"] .newsmarttab.sstab > li {
+  border-right: 12px solid #444548 !important;
+  border-left: 12px solid #444548 !important;
+}
+
+[data-theme="darkorange"] .theme-pincolor {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .sstabcontent .accordion .card-header {
+  border-radius: 12px !important;
+  border: solid !important;
+  border-width: 1px 1px 2px !important;
+  background-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"] .uploadsewrvicestab .pinnedSection {
+  border: 1px solid #687e9a !important;
+}
+
+[data-theme="darkorange"] .pinnedSection .border-main {
+  border: 1px solid #687e9a !important;
+  padding: 21px;
+  border-radius: 12px;
+}
+
+[data-theme="darkorange"]
+  .justify-content-end.reportissuebtn.nav.nav-tabs
+  .nav-item
+  .nav-link.active {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .reportissuebtn.nav-tabs .nav-link {
+  border: 1px solid #c8ced3 !important;
+}
+
+/* .reportissuebtn.nav-tabs{
+  margin-right: 20px;
+} */
+
+[data-theme="darkorange"] .tab-content.report-border {
+  margin-top: -1px;
+  border: 1px solid #687e9a !important;
+  /* margin: 30px; */
+}
+
+[data-theme="darkorange"] #addMap .card {
+  border: 1px solid #687e9a !important;
+  border-radius: 0 !important;
+}
+
+[data-theme="darkorange"] #nearmeTypes {
+  border: 1px solid #687e9a !important;
+  border-radius: 12px;
+}
+
+[data-theme="darkorange"] #nearmeTypes .card-header {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] #nearmeTypes .card-header .btn-custom i {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] #nearmeConfig .card .card-header {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"] #nearmeConfig .card {
+  border: 1px solid #687e9a !important;
+}
+
+[data-theme="darkorange"] .uploadsewrvicestab .smartchanneltab.card {
+  border: 1px solid #687e9a !important;
+}
+
+[data-theme="darkorange"] .sstabcontent.tab-content {
+  background-color: #444548 !important;
+  margin-top: -1px;
+  border: 1px solid #687e9a !important;
+}
+
+/* Live overall dark theme css fixes */
+
+[data-theme="darkorange"] .inbox .bg-white {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .inbox .accordion .border-bottom.card .card-header {
+  background-color: #1d2028 !important;
+  border-color: #fff !important;
+}
+
+[data-theme="darkorange"] .border-bottom.card {
+  border: 1px solid #1d2028 !important;
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] .inbox .btn-primary,
+[data-theme="darkorange"] .inbox .floating_button.btn.btn-primary,
+[data-theme="darkorange"] .inbox .issuebtnrow .btn-group button {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"] .modal-footer .btn-primary,
+[data-theme="darkorange"] .modal-header .btn-primary {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .globalfiltermodal .modal-body .tab-content {
+  background-color: transparent !important;
+}
+
+[data-theme="darkorange"]
+  .globalfiltermodal
+  .ant-select-multiple
+  .ant-select-selection-placeholder {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .inbox .btn-light.disabled,
+[data-theme="darkorange"] .inbox span.float-right button.btn-light:disabled {
+  color: #000 !important;
+  background-color: #f0f3f5 !important;
+  border-color: #f0f3f5 !important;
+}
+
+[data-theme="darkorange"] .translation-card.card,
+[data-theme="darkorange"] .forum-section.card {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .translation-card .btn-primary,
+[data-theme="darkorange"] .forum-section .btn-primary {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .table thead th {
+  background-color: #444548 !important;
+  color: var(--color-white) !important;
+  font-size: var(--heading-font-family) !important;
+}
+
+[data-theme="darkorange"] .table-striped tbody tr:nth-of-type(odd) {
+  color: #fff !important;
+  background-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"] #pageDropDown,
+.page-item.active .page-link {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .sidebar .nav-dropdown.open span {
+  background-color: #1d2028 !important;
+}
+[data-theme="darkorange"]
+  .sidebar
+  .nav-dropdown.open
+  .nav-dropdown-items
+  .nav-link.active,
+[data-theme="darkorange"] .sidebar .nav-link.active {
+  background-color: #ef550a !important;
+}
+
+[data-theme="darkorange"]
+  .sidebar
+  .nav-dropdown.open
+  .nav-dropdown-items
+  .nav-dropdown.open
+  span.nav-dropdown-toggle.nav-link {
+  background-color: #8a8a8a !important;
+}
+
+[data-theme="darkorange"] .clonedatatab .list-group .card-header {
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] #services .nav-tabs .nav-link.active,
+[data-theme="darkorange"] #survey .nav-tabs .nav-link.active,
+[data-theme="darkorange"] .modal-body .nav-tabs .nav-link.active {
+  color: #fff !important;
+  background-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .modal-body .nav-tabs .nav-link {
+  color: #fff !important;
+  background-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"] .modal-body .tab-content {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .css-dvua67-singleValue,
+[data-theme="darkorange"] .selectddholder .form-control {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .accordion .card .card-header {
+  background-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"]
+  .custom-control-input:checked
+  ~ .custom-control-label:before {
+  color: #fff;
+  border-color: #20a8d8 !important;
+  background-color: #20a8d8 !important;
+}
+
+[data-theme="darkorange"] .modal-content .btn-primary {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"]
+  .ant-select-multiple
+  .ant-select-selection-placeholder {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .managecomponentspage .card-header {
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] .managecomponentspage .accordion .card .card-header {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"] .managecomponentspage .card {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .managecomponentspage .accordion .card {
+  border: 1px solid #1d2028 !important;
+}
+
+[data-theme="darkorange"] .btn-custom i {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .modal-footer .btn-secondary {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .mainrolepage .card {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage .form-control,
+[data-theme="darkorange"]
+  .rolemgmtpage
+  .table_react_bootstrap.responsive_table.card-body
+  .css-bg1rzq-control {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage.mainrolepage .input-group .btn-primary {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"]
+  .rolemgmtpage.mainrolepage
+  .table-striped
+  tbody
+  tr:nth-of-type(2n) {
+  background: #444548 !important;
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage.mainrolepage .table-bordered td,
+[data-theme="darkorange"] .rolemgmtpage.mainrolepage .table-bordered th {
+  border: 1px solid #c8ced3 !important;
+}
+
+[data-theme="darkorange"] .rolemgmtpage.mainrolepage .pagination > li > a,
+[data-theme="darkorange"] .linelisttabsmainholder .pagination > li > a,
+[data-theme="darkorange"] .analyticpage_maindiv .pagination > li > a,
+[data-theme="darkorange"] .adduserpage .pagination > li > a {
+  border: 1px solid #ddd !important;
+  margin-right: 0;
+}
+
+[data-theme="darkorange"] .ant-tree-checkbox-checked .ant-tree-checkbox-inner,
+[data-theme="darkorange"] .rolemgmtpage .btn-primary,
+[data-theme="darkorange"] .configmappage #pageDropDown,
+[data-theme="darkorange"] .syn-btn,
+[data-theme="darkorange"] .download-btn,
+[data-theme="darkorange"] .adduserpage #pageDropDown {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] #menu-selection-modal .modal-content .anticon {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] #menu-selection-modal .modal-body .ant-tree-title {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .adduserpage .card,
+[data-theme="darkorange"] .configmappage .card {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"]
+  .adduserpage
+  .table_react_bootstrap.responsive_table.card-body
+  .css-bg1rzq-control,
+[data-theme="darkorange"] .configmappage .css-bg1rzq-control {
+  background-color: #1d2028 !important;
+  border-color: #1d2028 !important;
+  color: var(--color-white) !important;
+}
+
+[data-theme="darkorange"]
+  .adduserpage
+  .table-striped
+  tbody
+  tr:nth-of-type(odd) {
+  color: var(--color-white) !important;
+  background-color: #1d2028 !important;
+}
+
+[data-theme="darkorange"]
+  .adduserpage
+  .table-striped
+  tbody
+  tr:nth-of-type(odd) {
+  color: var(--color-white) !important;
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .adduserpage .table-bordered td,
+[data-theme="darkorange"] .adduserpage .table-bordered th {
+  border: 1px solid #c8ced3 !important;
+}
+
+[data-theme="darkorange"] #pdfSection .card.bg-darkblue {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .program-dashbaord-map .nav-tabs .nav-link.active {
+  border-right: 1px solid transparent !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .program-dashbaord-map .nav-tabs .nav-link {
+  background-color: transparent !important;
+  border: 1px solid #d9d9d9 !important;
+}
+
+[data-theme="darkorange"]
+  .program-dashbaord-map
+  .ant-select-selection-overflow {
+  background-color: transparent !important;
+}
+
+[data-theme="darkorange"] .program-dashbaord-map .ant-select-open {
+  margin-bottom: 10px !important;
+  border-radius: 9px !important;
+  border: 1px solid #d8d8d8 !important;
+}
+
+[data-theme="darkorange"]
+  .program-dashbaord-map
+  .ant-select-open
+  .ant-select-selection-placeholder {
+  border-color: transparent !important;
+}
+
+[data-theme="darkorange"] .resolution-section .card.bg-darkblue,
+[data-theme="darkorange"] .response-efficiencySection .card.bg-darkblue {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] #surveyChartstab .nav-tabs .nav-link {
+  border: 1px solid #c8ced3 !important;
+  text-transform: capitalize;
+  font-weight: 400;
+}
+
+[data-theme="darkorange"] #chartTab .tab-content {
+  background-color: #2b3645 !important;
+  border: 1px solid #687e9a !important;
+}
+
+[data-theme="darkorange"] #chartTab .card.bg-darkblue {
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] #chartTab .serviceindbtnrow {
+  border-radius: 12px !important;
+}
+
+[data-theme="darkorange"] #chartTab .serviceindbtnrow button {
+  border-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .mapprogramSection .card {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .globalfiltermodal .ant-select-selection-overflow {
+  background-color: transparent !important;
+}
+
+[data-theme="darkorange"] .dropdown .dropdown-toggle.btn.download-excel {
+  background-color: transparent !important;
+  color: #fff !important;
+}
+
+/* common css */
+
+.managecomponentspage .accordion .card .card-header {
+  font-weight: 400;
+  font-size: 14px;
+  text-transform: capitalize;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mapprogramSection .card .mapfullheight {
+  height: 545px !important;
+}
+
+.add-image-button {
+  width: auto !important;
+}
+
+/* nigeria tpt chart */
+
+[data-theme="darkorange"] .mainrowsection {
+  color: #fff !important;
+}
+
+[data-theme="darkorange"] .districtgraph {
+  background-color: #444548 !important;
+}
+
+[data-theme="darkorange"] .contactsection input {
+  border: 1px solid #fff !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  font-family: "Roboto", sans-serif;
+}
+
+[data-theme="darkorange"] .facilityDetailsInsideDiv p .badge {
+  background-color: #235de3;
+  border: 1px solid #fff;
+  color: var(--color-white);
+}
+/* -------- health-worker-statistics page styling Start ------------- */
+
+[data-theme="darkorange"] .health-worker-statistics {
+  background-color: var(--primary-grey);
+}
+
+[data-theme="darkorange"] .health-worker-statistics .table thead th {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"]
+  .health-worker-statistics
+  .table-striped
+  tbody
+  tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .health-worker-statistics
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  background-color: var(--primary-grey) !important;
+}
+
+/* -------- health-worker-statistics page styling End ------------- */
+
+/* ---------------- User Reward page styling start ---------------- */
+
+[data-theme="darkorange"]
+  .user-reward
+  .caseStatisticsMainholder
+  .react-bs-table-no-data {
+  text-align: center;
+}
+
+[data-theme="darkorange"] .userUsageTable {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  padding: 0 18px;
+}
+
+[data-theme="darkorange"] .userUsageTable .dexcelbtn {
+  height: 35px;
+  background-color: var(--button-primary-bg-color) !important;
+}
+
+[data-theme="darkorange"] .userUsageTable .dateInput {
+  margin-bottom: 10px;
+}
+
+/* ---------------- User Reward page styling end ---------------- */
+
+/* ---------------- Poll Analytics Styling Start ---------------- */
+[data-theme="darkorange"] .pollViewColumn,
+[data-theme="darkorange"] .pollDowloadColumn {
+  display: flex;
+  justify-content: center;
+  color: var(--header-bg-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+[data-theme="darkorange"]
+  .poll-analytics
+  .caseStatisticsMainholder
+  .react-bs-table-no-data,
+[data-theme="darkorange"]
+  .poll-analytics
+  .linelisttabsmainholder
+  .table
+  thead
+  th {
+  text-align: center;
+}
+/* ---------------- Poll Analytics Styling End ---------------- */
+
+/* ---------------- Survey Analytics Styling Start ---------------- */
+
+[data-theme="darkorange"] .show-all-dropdown-list {
+  overflow-y: scroll;
+  height: 400px;
+  background-color: #444548 !important;
+  color: #fff !important;
+}
+
+/* ---------------- Survey Analytics Styling End ---------------- */
+/* ---------------- Survey Prople Form Chart Start ---------------- */
+
+[data-theme="darkorange"] .survey-chart-title {
+  background-color: var(--primary-orange);
+  color: var(--color-white);
+  border: 0px solid;
+}
+
+[data-theme="darkorange"] .survey-form-chart {
+  background-color: var(--primary-grey);
+  border-radius: 12px;
+}
+
+/* ---------------- Survey Prople Form Chart End ---------------- */
+
+/* ---------------- User Onboarding Start ---------------- */
+
+[data-theme="darkorange"] .user-onboarding-container {
+  background-color: #444548;
+  padding: 15px;
+  margin: 30px;
+  border-radius: 5px;
+}
+
+[data-theme="darkorange"] .user-onboarding-button {
+  display: flex;
+  justify-content: end;
+}
+
+[data-theme="darkorange"] .user-onboarding-button button,
+[data-theme="darkorange"]
+  .user-onboarding-button
+  button:active
+  [data-theme="darkorange"]
+  .user-onboarding-button
+  button:hover,
+[data-theme="darkorange"] .user-onboarding-button button:disabled {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+  color: #fff;
+}
+
+[data-theme="darkorange"] .user-onboarding-button button:disabled {
+  opacity: 0.65;
+}
+
+/* ---------------- User Onboarding End ---------------- */
+
+/* -------- PepoleReported page styling Start ------------- */
+
+[data-theme="darkorange"] .pepole-reported {
+  background-color: var(--primary-grey);
+}
+
+[data-theme="darkorange"] .pepole-reported .table thead th {
+  background-color: var(--primary-bg-color) !important;
+}
+
+[data-theme="darkorange"]
+  .pepole-reported
+  .table-striped
+  tbody
+  tr:nth-of-type(odd),
+[data-theme="darkorange"]
+  .pepole-reported
+  .table-striped
+  tbody
+  tr:nth-of-type(even) {
+  background-color: var(--primary-grey) !important;
+}
+
+[data-theme="darkorange"] .dropdownSearchBar {
+  width: 100%;
+  padding: 10px 20px;
+  border-bottom: 1px solid #c8ced3;
+  border-radius: 5px;
+  outline: none;
+  background-color: #1d2028;
+  color: #fff;
+}
+[data-theme="darkorange"] .dropdown-item {
+  background-color: #444548 !important;
+  color: #fff !important;
+}
+/* -------- PepoleReported page styling End ------------- */
+
+/* ---------------- discussion board Start---------------------- */
+
+[data-theme="darkorange"] .user-profile-discussion-board {
+  color: #fff !important;
+}
+
+/* ---------------- discussion board End---------------------- */
+
+/* overview page start */
+[data-theme="darkorange"] .overviewCharts .tab-pane {
+  background: #2b3645;
+  border: 1px solid #687e9a;
+  border-radius: 12px;
+}
+
+[data-theme="darkorange"] .overviewCharts .tab-pane .card-body {
+  background: #444548;
+  border-radius: 12px;
+}
+
+[data-theme="darkorange"] .overviewCharts .card-body {
+  background: #444548;
+  border-radius: 12px;
+}
+
+/* overview page end */
+
+/* Services page smart setup */
+
+[data-theme="darkorange"] .uploadExcel {
+  margin-left: 15px;
+  color: #fff !important;
+  background-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .reportissuebtn {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+/* Services page smart setup */
+
+/* old dashboard css for admin map start*/
+[data-theme="darkorange"] .overview-spinner-loader {
+  height: 320px;
+  display: flex;
+  justify-content: space-around;
+}
+
+/* old dashboard css for admin map end*/
+
+/* ---------- Admin Approval Styling Start ---------------- */
+
+[data-theme="darkorange"] .admin-approve-update-button {
+  background-color: #ef550a !important;
+  color: #fff !important;
+  border-color: #ef550a !important;
+}
+
+[data-theme="darkorange"] .pagination .page-item.active .page-link {
+  background-color: #ef550a !important;
+  border-color: #ef550a !important;
+}
+
+/* ---------- Admin Approval Styling End ---------------- */
+
+/* --------------------- Escalated tab Start ---------------------- */
+
+[data-theme="darkorange"] .escalated-tab .rs-picker-value-count {
+  background-color: #ef550a;
+}
+
+[data-theme="darkorange"] .escalated-button {
+  background-color: #c60027 !important;
+  border: 2px solid #fff !important;
+}
+
+[data-theme="darkorange"] .modal-footer .btn-primary.escalated-button {
+  background-color: #c60027 !important;
+  border: 2px solid #fff !important;
+}
+
+.escalated-button .fa-exclamation-triangle {
+  margin-right: 4px;
+}
+
+[data-theme="darkorange"]
+  .escalted-to
+  .custom-control-input:checked
+  ~ .custom-control-label:before {
+  color: #fff;
+  border-color: #c60027 !important;
+  background-color: #c60027 !important;
+}
+
+/* --------------------- Escalated tab End ---------------------- */

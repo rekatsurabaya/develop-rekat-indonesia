@@ -1,0 +1,120 @@
+.drugeSurveyWrapper {
+  background-color: #fff;
+  padding: 10px;
+}
+
+.headingSection {
+  display: flex;
+  align-content: center;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.headingText {
+  color: #008080;
+  font-weight: bold;
+  font-size: 25px;
+  text-align: center;
+}
+
+.headingTextTop {
+  color: #e55bb4;
+  font-weight: bold;
+  font-size: 25px;
+  text-align: center;
+}
+
+.counterWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mid-counterWrap {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.mt-20 {
+  margin-top: 30px;
+}
+
+.topCounter {
+  display: flex;
+  justify-content: center;
+}
+
+.houseHoldCount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.topCounter div,
+.houseHoldCount div {
+  margin-left: 10px;
+}
+
+.peopleIcon {
+  display: flex;
+  justify-content: center;
+  height: 65px;
+}
+
+.peopleCount .count {
+  width: 100%;
+  font-size: 35px;
+  color: #008080;
+}
+
+.midPeopleCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.midPeopleCount .count {
+  width: 100%;
+  font-size: 25px;
+  color: #008080;
+}
+
+.peopleCount .percent {
+  font-size: 15px;
+  color: #008080;
+}
+
+.peopleText {
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+
+.disag_section {
+  display: flex;
+}
+
+.app-body .card.bg-darkblue {
+  background-color: #fff !important;
+}
+
+.disag_section {
+  margin-top: 25px;
+}
+
+.chart-wrapper .highcharts-title tspan {
+  color: #008080 !important;
+  fill: #008080 !important;
+}
+
+.datamessage p {
+  text-align: center;
+  color: #008080 !important;
+  font-size: 18px;
+}
+
+.treeGraph {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

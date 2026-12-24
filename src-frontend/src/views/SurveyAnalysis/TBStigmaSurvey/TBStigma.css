@@ -1,0 +1,138 @@
+.drugeSurveyWrapper {
+  background-color: #fff;
+  padding: 10px;
+}
+
+.headingSection {
+  display: flex;
+  align-content: center;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.headingText {
+  color: #008080;
+  font-weight: bold;
+  font-size: 25px;
+  text-align: center;
+}
+
+.headingTextTop {
+  color: #e55bb4;
+  font-weight: bold;
+  font-size: 25px;
+  text-align: center;
+}
+
+.countryImg {
+  text-align: center;
+}
+
+.partnerImg {
+  text-align: center;
+}
+
+.topIndicator {
+  display: flex;
+  justify-content: space-around;
+}
+
+.topIndicator {
+  margin-top: 25px;
+}
+
+.rightContainer div {
+  padding: 0;
+  /* margin-right: 15px; */
+}
+
+.peopleCount {
+  display: flex;
+  align-items: center;
+  font-size: 50px;
+  color: #008080;
+}
+
+.peopleText {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+}
+
+.peopleIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.peopleIcon Img {
+  height: 63px;
+  margin-bottom: 10px;
+}
+
+.shortageCount {
+  display: flex;
+  justify-content: space-around;
+}
+
+.shortagePercent {
+  display: flex;
+}
+
+.percentTab {
+  font-size: 25px;
+  color: #008080;
+  margin-left: 55px;
+}
+
+.disag_section {
+  display: flex;
+}
+
+.app-body .card.bg-darkblue {
+  background-color: #fff !important;
+}
+
+.disag_section {
+  margin-top: 25px;
+}
+
+.chart-wrapper .highcharts-title tspan {
+  color: #008080 !important;
+  fill: #008080 !important;
+}
+
+.drug-spinner-loader {
+  height: 439px;
+  display: flex;
+  justify-content: center;
+}
+
+.datamessage p {
+  text-align: center;
+  color: #008080 !important;
+  font-size: 18px;
+}
+
+.top_three_chart {
+  display: flex;
+}
+
+.last_disag_section {
+  display: flex;
+  justify-content: center;
+}
+
+.top_three_chart {
+  display: flex;
+  justify-content: center;
+}
+
+.counter {
+  width: 100%;
+  text-align: center;
+}
+
+.barChartData .highcharts-container {
+  width: 100% !important;
+}
