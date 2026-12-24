@@ -23,7 +23,10 @@ Future<AppController> pumpScreen(
   await tester.pumpWidget(
     MaterialApp(
       theme: ThemeData(useMaterial3: true),
-      home: builder(controller),
+      home: ListenableBuilder(
+        listenable: controller,
+        builder: (_, _) => builder(controller),
+      ),
     ),
   );
   await tester.pump();

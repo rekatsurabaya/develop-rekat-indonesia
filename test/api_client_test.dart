@@ -24,10 +24,12 @@ void main() {
       client.setAuthToken('abc123');
       expect(client.authToken, 'abc123');
       expect(options.headers['Authorization'], 'Bearer abc123');
+      expect(options.headers['auth-token'], 'abc123');
 
       client.setAuthToken(null);
       expect(client.authToken, isNull);
       expect(options.headers.containsKey('Authorization'), isFalse);
+      expect(options.headers.containsKey('auth-token'), isFalse);
     });
   });
 
@@ -65,6 +67,39 @@ void main() {
       verify(
         () => dio.get('daftar', queryParameters: {'page': 1}),
       ).called(1);
+    });
+
+    test('post pada production mengenkripsi payload menjadi _r dengan header _1 dan _2', () async {
+      final client = ApiClient(config: EnvConfig.production, dio: dio);
+      final response = Response<dynamic>(
+        requestOptions: RequestOptions(path: 'x'),
+        data: {'status': 200},
+      );
+
+      when(
+        () => dio.post(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+        ),
+      ).thenAnswer((_) async => response);
+
+      await client.post('user/userLogin', data: {'userName': 'budi'});
+
+      final captured = verify(
+        () => dio.post(
+          'user/userLogin',
+          data: captureAny(named: 'data'),
+          options: captureAny(named: 'options'),
+        ),
+      ).captured;
+
+      final body = captured[0] as Map<String, dynamic>;
+      final opts = captured[1] as Options;
+      expect(body.containsKey('_r'), isTrue);
+      expect(body['_r'], isA<String>());
+      expect(opts.headers?['_1'], isA<String>());
+      expect(opts.headers?['_2'], isA<String>());
     });
   });
 }

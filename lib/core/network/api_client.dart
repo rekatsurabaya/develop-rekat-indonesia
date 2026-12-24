@@ -1,12 +1,17 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import '../config/env_config.dart';
+import 'aes_util.dart';
 
 class ApiClient {
   final EnvConfig config;
+  final AesUtil _aesUtil;
   late final Dio _dio;
   String? _authToken;
 
-  ApiClient({required this.config, Dio? dio}) {
+  ApiClient({required this.config, Dio? dio, AesUtil? aesUtil})
+      : _aesUtil = aesUtil ?? const AesUtil() {
     _dio = dio ??
         Dio(
           BaseOptions(
@@ -25,8 +30,10 @@ class ApiClient {
     _authToken = token;
     if (token != null && token.isNotEmpty) {
       _dio.options.headers['Authorization'] = 'Bearer $token';
+      _dio.options.headers['auth-token'] = token;
     } else {
       _dio.options.headers.remove('Authorization');
+      _dio.options.headers.remove('auth-token');
     }
   }
 
@@ -36,7 +43,24 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? data,
   }) async {
-    return _dio.post(path, data: data ?? <String, dynamic>{});
+    final payload = data ?? <String, dynamic>{};
+    if (!config.encryptRequests || config.aesPassphrase.isEmpty) {
+      return _dio.post(path, data: payload);
+    }
+
+    final salt = _aesUtil.generateRandomHex();
+    final iv = _aesUtil.generateRandomHex();
+    final encrypted = _aesUtil.encrypt(
+      salt,
+      iv,
+      config.aesPassphrase,
+      jsonEncode(payload),
+    );
+    return _dio.post(
+      path,
+      data: <String, dynamic>{'_r': encrypted},
+      options: Options(headers: {'_1': salt, '_2': iv}),
+    );
   }
 
   Future<Response<dynamic>> get(

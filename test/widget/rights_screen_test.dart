@@ -31,7 +31,7 @@ void main() {
               ),
             ],
           ),
-          sampleCmsNode(contentId: 3, contentName: 'Hak Anak'),
+          sampleCmsNode(contentId: 3, contentName: 'Hak Anak', description: ''),
         ],
       );
 

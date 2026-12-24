@@ -17,15 +17,22 @@ void main() {
     registerFallbackValues();
   });
 
-  testWidgets('LaporTbcApp memuat data lalu menampilkan home', (tester) async {
+  Future<void> pumpApp(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('LaporTbcApp memuat data lalu menampilkan home', (tester) async {
+    await pumpApp(tester);
     expect(find.text('rekatindonesia'), findsOneWidget);
   });
 
   testWidgets('navigasi dari home ke report lalu back', (tester) async {
-    await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
-    await tester.pumpAndSettle();
+    await pumpApp(tester);
 
     await tester.tap(find.text('LAPOR'));
     await tester.pumpAndSettle();
@@ -37,8 +44,7 @@ void main() {
   });
 
   testWidgets('PopScope kembali dari route non-home', (tester) async {
-    await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
-    await tester.pumpAndSettle();
+    await pumpApp(tester);
 
     await tester.tap(find.byTooltip('Notifikasi'));
     await tester.pumpAndSettle();
@@ -49,13 +55,14 @@ void main() {
   });
 
   testWidgets('aplikasi menerapkan tema gelap', (tester) async {
-    await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
-    await tester.pumpAndSettle();
+    await pumpApp(tester);
 
     await tester.tap(find.byTooltip('Pengaturan'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Beralih tema'), 200);
     await tester.tap(find.text('Beralih tema'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Tema Gelap'), 200);
     await tester.tap(find.text('Tema Gelap'));
     await tester.pumpAndSettle();
 

@@ -302,14 +302,10 @@ class _NearmeScreenState extends State<NearmeScreen> {
             initialChildSize: 0.045,
             minChildSize: 0.045,
             maxChildSize: 0.65,
-            builder: (_, scrollCtrl) => Container(
-              decoration: const BoxDecoration(
-                color: AppColors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-                boxShadow: [
-                  BoxShadow(color: Colors.black12, blurRadius: 10),
-                ],
-              ),
+            builder: (_, scrollCtrl) => Material(
+              color: AppColors.white,
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+              elevation: 4,
               child: CustomScrollView(
                 controller: scrollCtrl,
                 slivers: [

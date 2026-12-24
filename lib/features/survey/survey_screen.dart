@@ -18,9 +18,7 @@ class SurveyScreen extends StatefulWidget {
 class _SurveyScreenState extends State<SurveyScreen> {
   int _tabIndex = 0; // 0 = Survei, 1 = Ringkasan
   List<Map<String, String>> _responses = [];
-  static const String _storageKey = 'lapor_tbc_survey_responses';
-
-  static const List<Map<String, String>> _surveys = [
+  List<Map<String, String>> _surveys = const [
     {
       'id': 'stok_obat',
       'title': 'Stok Obat Kurang',
@@ -32,11 +30,22 @@ class _SurveyScreenState extends State<SurveyScreen> {
       'question': 'Bagaimana pengalaman Anda menggunakan aplikasi Lapor TBC?',
     },
   ];
+  static const String _storageKey = 'lapor_tbc_survey_responses';
 
   @override
   void initState() {
     super.initState();
+    _loadSurveys();
     _loadResponses();
+  }
+
+  Future<void> _loadSurveys() async {
+    final remote = await widget.controller.repo.fetchSurveys(
+      languageId: widget.controller.languageId,
+    );
+    if (mounted && remote.isNotEmpty) {
+      setState(() => _surveys = remote);
+    }
   }
 
   Future<void> _loadResponses() async {
@@ -101,13 +110,20 @@ class _SurveyScreenState extends State<SurveyScreen> {
     );
 
     if (ok == true) {
+      final note = noteCtrl.text.trim();
+      await widget.controller.repo.submitSurveyResponse(
+        surveyId: survey['id']!,
+        title: survey['title']!,
+        answer: answer,
+        note: note,
+      );
       final prefs = await SharedPreferences.getInstance();
       final existing = prefs.getStringList(_storageKey) ?? [];
       existing.add(
         jsonEncode({
           'title': survey['title']!,
           'answer': answer,
-          'note': noteCtrl.text.trim(),
+          'note': note,
           'time': DateTime.now().toIso8601String().substring(0, 16).replaceFirst('T', ' '),
         }),
       );
