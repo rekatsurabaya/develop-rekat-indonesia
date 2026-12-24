@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .content { margin: 20px; }
+        
+        .classRed {
+            color: red;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="content">
+        <p><span class="classRed"><b>Community Id:</b></span> $communityId</p>
+        <p><span class="classRed"><b>Community Name:</b></span> $communityName</p>
+
+        #if ($mismatchedProvinces.size() > 0)
+        <h2 class="classRed">Mismatched Provinces:</h2>
+        <ul>
+            #set($count = 0)
+            #foreach($province in $mismatchedProvinces)
+                #if($count < 10)
+                    <li>$province</li>
+                    #set($count = $count + 1)
+                #end
+            #end
+        </ul>
+        #if($mismatchedProvinces.size() > 10)
+            #set($remainingProvinces = $mismatchedProvinces.size() - 10)
+            <p>...and $remainingProvinces more.</p>
+        #end
+        #else
+        <p>No mismatched provinces found.</p>
+        #end
+
+        #if ($mismatchedDistricts.size() > 0)
+        <h2 class="classRed">Mismatched Districts:</h2>
+        <ul>
+            #set($count = 0)
+            #foreach($district in $mismatchedDistricts)
+                #if($count < 10)
+                    <li>$district</li>
+                    #set($count = $count + 1)
+                #end
+            #end
+        </ul>
+        #if($mismatchedDistricts.size() > 10)
+            #set($remainingDistricts = $mismatchedDistricts.size() - 10)
+            <p>...and $remainingDistricts more.</p>
+        #end
+        #else
+        <p>No mismatched districts found.</p>
+        #end
+    </div>
+</body>
+</html>

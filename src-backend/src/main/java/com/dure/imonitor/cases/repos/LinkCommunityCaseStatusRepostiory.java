@@ -1,0 +1,20 @@
+package com.dure.imonitor.cases.repos;
+
+
+import java.util.List;
+
+import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.stereotype.Repository;
+
+import com.dure.imonitor.cases.model.LinkCommunityCaseStatus;
+
+@Repository
+public interface LinkCommunityCaseStatusRepostiory extends MongoRepository<LinkCommunityCaseStatus, Long>{
+
+	boolean existsByCommunityIdAndCaseStatusId(String communityId, Integer caseStatusId);
+	
+	List<LinkCommunityCaseStatus> findByCommunityId(String communityId);
+	
+	LinkCommunityCaseStatus findByCommunityIdAndCaseStatusId(String communityId, Integer caseStatusId);
+
+}

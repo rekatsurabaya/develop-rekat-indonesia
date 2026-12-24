@@ -1,0 +1,8 @@
+package com.dure.imonitor.nearme.request;
+
+import lombok.Data;
+
+@Data
+public class GetCountOfServiceByNearmeIdRequest {
+	private Long id;
+}

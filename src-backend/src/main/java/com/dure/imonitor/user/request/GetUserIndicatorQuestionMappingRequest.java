@@ -1,0 +1,8 @@
+package com.dure.imonitor.user.request;
+
+import lombok.Data;
+
+@Data
+public class GetUserIndicatorQuestionMappingRequest {
+	private String communityId;
+}
