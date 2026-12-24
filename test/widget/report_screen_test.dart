@@ -102,4 +102,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Puskesmas Sehat'), findsOneWidget);
   });
+
+  testWidgets('tombol lihat per status membuka InboxScreen', (tester) async {
+    when(() => repo.fetchReports()).thenAnswer(
+      (_) async => [sampleReport(facilityName: 'Puskesmas Sehat')],
+    );
+
+    await pumpReport(tester);
+    await tester.tap(find.text('Tanggapan'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Lihat per status'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Kotak Masuk Laporan'), findsOneWidget);
+  });
 }

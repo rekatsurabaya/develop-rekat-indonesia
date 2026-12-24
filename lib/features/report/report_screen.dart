@@ -5,6 +5,7 @@ import '../../core/data/lapor_repository.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/lapor_shell.dart';
+import 'inbox_screen.dart';
 
 class ReportScreen extends StatefulWidget {
   final AppController controller;
@@ -354,36 +355,53 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Widget _buildTanggapanTab() {
-    if (_history.isEmpty) {
-      return const Padding(
-        padding: EdgeInsets.all(20),
-        child: Align(
-          alignment: Alignment.topLeft,
-          child: Text(
-            'There are no challenges recorded under the “Report” section',
-            style: TextStyle(color: AppColors.textDark, fontSize: 15),
+    return Column(
+      children: [
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => InboxScreen(repo: widget.controller.repo),
+              ),
+            ),
+            icon: const Icon(Icons.inbox_outlined, size: 18),
+            label: const Text('Lihat per status'),
           ),
         ),
-      );
-    }
-    return ListView.separated(
-      padding: const EdgeInsets.all(16),
-      itemCount: _history.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (_, idx) {
-        final item = _history[idx];
-        return Card(
-          child: ListTile(
-            title: Text(item.category, style: const TextStyle(fontWeight: FontWeight.w600)),
-            subtitle: Text('${item.facilityName}\n${item.description}\n${item.createdAt}'),
-            isThreeLine: true,
-            trailing: Chip(
-              label: Text(item.status),
-              backgroundColor: AppColors.coralRed.withValues(alpha: 0.14),
-            ),
-          ),
-        );
-      },
+        Expanded(
+          child: _history.isEmpty
+              ? const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: Text(
+                      'There are no challenges recorded under the “Report” section',
+                      style: TextStyle(color: AppColors.textDark, fontSize: 15),
+                    ),
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _history.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (_, idx) {
+                    final item = _history[idx];
+                    return Card(
+                      child: ListTile(
+                        title: Text(item.category, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        subtitle: Text('${item.facilityName}\n${item.description}\n${item.createdAt}'),
+                        isThreeLine: true,
+                        trailing: Chip(
+                          label: Text(item.status),
+                          backgroundColor: AppColors.coralRed.withValues(alpha: 0.14),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 }
