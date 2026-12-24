@@ -313,7 +313,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return LaporInnerScaffold(
       controller: widget.controller,
-      title: 'Pengaturan',
+      title: 'Profil Saya',
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
