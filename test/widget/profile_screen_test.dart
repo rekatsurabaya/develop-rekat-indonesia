@@ -34,7 +34,8 @@ void main() {
       when(() => repo.getSession()).thenAnswer((_) async => null);
       final controller =
           await pumpScreen(tester, (c) => SettingsScreen(controller: c), repo: repo);
-      controller.session = {'username': 'budi'};
+      when(() => repo.getSession()).thenAnswer((_) async => {'username': 'budi'});
+      await controller.refreshSession();
       await tester.pump();
 
       expect(find.text('Akun: budi'), findsOneWidget);

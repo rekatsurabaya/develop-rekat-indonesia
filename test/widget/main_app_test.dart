@@ -17,6 +17,13 @@ void main() {
     registerFallbackValues();
   });
 
+  Future<void> setPhoneSize(WidgetTester tester) async {
+    tester.view.physicalSize = const Size(900, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+  }
+
   testWidgets('LaporTbcApp memuat data lalu menampilkan home', (tester) async {
     await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
     await tester.pumpAndSettle();
@@ -24,6 +31,7 @@ void main() {
   });
 
   testWidgets('navigasi dari home ke report lalu back', (tester) async {
+    await setPhoneSize(tester);
     await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
     await tester.pumpAndSettle();
 
@@ -49,6 +57,7 @@ void main() {
   });
 
   testWidgets('aplikasi menerapkan tema gelap', (tester) async {
+    await setPhoneSize(tester);
     await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
     await tester.pumpAndSettle();
 

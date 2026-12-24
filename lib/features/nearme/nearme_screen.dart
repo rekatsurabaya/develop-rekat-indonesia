@@ -299,18 +299,20 @@ class _NearmeScreenState extends State<NearmeScreen> {
           ),
           // Bottom Sheet Handle & Facility List (553 Faskes)
           DraggableScrollableSheet(
-            initialChildSize: 0.045,
+            initialChildSize: 0.3,
             minChildSize: 0.045,
             maxChildSize: 0.65,
             builder: (_, scrollCtrl) => Container(
               decoration: const BoxDecoration(
-                color: AppColors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
                 boxShadow: [
                   BoxShadow(color: Colors.black12, blurRadius: 10),
                 ],
               ),
-              child: CustomScrollView(
+              child: Material(
+                color: AppColors.white,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                child: CustomScrollView(
                 controller: scrollCtrl,
                 slivers: [
                   SliverToBoxAdapter(
@@ -374,6 +376,7 @@ class _NearmeScreenState extends State<NearmeScreen> {
                     ),
                   ),
                 ],
+                ),
               ),
             ),
           ),
