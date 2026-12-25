@@ -45,10 +45,10 @@ void main() {
     });
 
     testWidgets('menampilkan username bila ada sesi', (tester) async {
-      when(() => repo.getSession()).thenAnswer((_) async => null);
+      when(() => repo.getSession()).thenAnswer(
+          (_) async => {'username': 'budi', 'role': 'Pengguna'});
       final controller =
           await pumpScreen(tester, (c) => SettingsScreen(controller: c), repo: repo);
-      when(() => repo.getSession()).thenAnswer((_) async => {'username': 'budi'});
       await controller.refreshSession();
       await tester.pump();
 

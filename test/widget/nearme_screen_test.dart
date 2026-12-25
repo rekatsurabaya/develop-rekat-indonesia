@@ -63,8 +63,14 @@ void main() {
   testWidgets('tap fasilitas memilih marker', (tester) async {
     await pumpNearme(tester);
 
+    await tester.drag(
+      find.textContaining('Fasilitas Kesehatan TBC'),
+      const Offset(0, -600),
+    );
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Puskesmas A').first);
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.byIcon(Icons.open_in_new), findsOneWidget);
   });
 }

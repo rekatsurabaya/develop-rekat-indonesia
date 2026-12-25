@@ -41,10 +41,31 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     setState(() => _loading = true);
-    await widget.controller.repo.saveSession(
-      username: _userCtrl.text.trim(),
-      role: 'Pengguna',
-    );
+    final username = _userCtrl.text.trim();
+    final password = _passCtrl.text;
+    var ok = true;
+    if (password.trim().isNotEmpty) {
+      ok = await widget.controller.repo.login(
+        username: username,
+        password: password,
+      );
+    } else {
+      await widget.controller.repo.saveSession(
+        username: username,
+        role: 'Pengguna',
+      );
+    }
+
+    if (!ok) {
+      if (mounted) {
+        setState(() => _loading = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Nama pengguna atau kata sandi salah.')),
+        );
+      }
+      return;
+    }
+
     await widget.controller.refreshSession();
     if (mounted) {
       setState(() => _loading = false);

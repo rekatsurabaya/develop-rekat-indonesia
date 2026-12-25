@@ -19,11 +19,34 @@ void main() {
           title: any(named: 'title'),
           body: any(named: 'body'),
         )).thenAnswer((_) async {});
+    when(() => repo.fetchSurveys(languageId: any(named: 'languageId')))
+        .thenAnswer((_) async => const [
+              {
+                'id': 'stok_obat',
+                'title': 'Stok Obat Kurang',
+                'question': 'Apakah faskes Anda mengalami kekosongan stok OAT bulan ini?',
+              },
+              {
+                'id': 'umpan_balik',
+                'title': 'Umpan Balik Kualitas Aplikasi',
+                'question': 'Bagaimana pengalaman Anda menggunakan aplikasi Lapor TBC?',
+              },
+            ]);
+    when(() => repo.submitSurveyResponse(
+          surveyId: any(named: 'surveyId'),
+          title: any(named: 'title'),
+          answer: any(named: 'answer'),
+          note: any(named: 'note'),
+        )).thenAnswer((_) async {});
   });
 
-  testWidgets('menampilkan daftar survei', (tester) async {
+  Future<void> pumpSurvey(WidgetTester tester) async {
     await pumpScreen(tester, (c) => SurveyScreen(controller: c), repo: repo);
     await tester.pumpAndSettle();
+  }
+
+  testWidgets('menampilkan daftar survei', (tester) async {
+    await pumpSurvey(tester);
 
     expect(find.text('Survei'), findsWidgets);
     expect(find.text('Stok Obat Kurang'), findsOneWidget);
@@ -31,8 +54,7 @@ void main() {
   });
 
   testWidgets('ringkasan kosong saat belum ada jawaban', (tester) async {
-    await pumpScreen(tester, (c) => SurveyScreen(controller: c), repo: repo);
-    await tester.pumpAndSettle();
+    await pumpSurvey(tester);
 
     await tester.tap(find.text('Ringkasan'));
     await tester.pumpAndSettle();
@@ -40,8 +62,7 @@ void main() {
   });
 
   testWidgets('mengisi survei menyimpan dan pindah ke ringkasan', (tester) async {
-    await pumpScreen(tester, (c) => SurveyScreen(controller: c), repo: repo);
-    await tester.pumpAndSettle();
+    await pumpSurvey(tester);
 
     await tester.tap(find.text('Stok Obat Kurang'));
     await tester.pumpAndSettle();
@@ -58,8 +79,7 @@ void main() {
   });
 
   testWidgets('dialog survei bisa dibatalkan', (tester) async {
-    await pumpScreen(tester, (c) => SurveyScreen(controller: c), repo: repo);
-    await tester.pumpAndSettle();
+    await pumpSurvey(tester);
 
     await tester.tap(find.text('Stok Obat Kurang'));
     await tester.pumpAndSettle();

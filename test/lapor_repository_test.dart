@@ -21,6 +21,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     dio = MockDio();
     registerFallbackValues();
+    when(() => dio.options).thenReturn(BaseOptions());
     repo = LaporRepository(
       api: ApiClient(config: EnvConfig.staging, dio: dio),
     );
@@ -193,13 +194,23 @@ void main() {
         );
 
     void stubPost(Response<dynamic> response) {
-      when(() => dio.post(any(), data: any(named: 'data')))
-          .thenAnswer((_) async => response);
+      when(
+        () => dio.post(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+        ),
+      ).thenAnswer((_) async => response);
     }
 
     void stubPostThrow() {
-      when(() => dio.post(any(), data: any(named: 'data')))
-          .thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
+      when(
+        () => dio.post(
+          any(),
+          data: any(named: 'data'),
+          options: any(named: 'options'),
+        ),
+      ).thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
     }
 
     test('fetchRegions memakai respons API saat sukses', () async {

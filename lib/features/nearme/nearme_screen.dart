@@ -312,6 +312,7 @@ class _NearmeScreenState extends State<NearmeScreen> {
               child: Material(
                 color: AppColors.white,
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+                elevation: 4,
                 child: CustomScrollView(
                 controller: scrollCtrl,
                 slivers: [
