@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'core/config/env_config.dart';
 import 'core/state/app_controller.dart';
@@ -13,9 +14,17 @@ import 'features/report/report_screen.dart';
 import 'features/rights/rights_screen.dart';
 import 'features/survey/survey_screen.dart';
 
+/// Pilih environment saat build: `--dart-define=APP_ENV=production`
+/// (wajib disertai `--dart-define=AES_PASSPHRASE=...`). Default: staging.
+const String _appEnv = String.fromEnvironment('APP_ENV', defaultValue: 'staging');
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const LaporTbcApp(config: EnvConfig.staging));
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  final config = _appEnv == 'production'
+      ? EnvConfig.productionChecked
+      : EnvConfig.staging;
+  runApp(LaporTbcApp(config: config));
 }
 
 class LaporTbcApp extends StatefulWidget {

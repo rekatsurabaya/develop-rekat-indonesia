@@ -40,22 +40,54 @@ void main() {
     expect(find.byIcon(Icons.visibility), findsOneWidget);
   });
 
-  testWidgets('login berhasil menyimpan sesi dan kembali ke home', (tester) async {
-    when(() => repo.saveSession(
+  testWidgets('kata sandi kosong ditolak tanpa memanggil server', (tester) async {
+    await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
+
+    await tester.enterText(find.byType(TextField).first, 'budi');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk'));
+    await tester.pump();
+
+    expect(find.text('Masukkan Kata Sandi terlebih dahulu.'), findsOneWidget);
+    verifyNever(() => repo.login(
           username: any(named: 'username'),
-          role: any(named: 'role'),
-        )).thenAnswer((_) async {});
+          password: any(named: 'password'),
+        ));
+  });
+
+  testWidgets('login berhasil kembali ke home', (tester) async {
+    when(() => repo.login(
+          username: any(named: 'username'),
+          password: any(named: 'password'),
+        )).thenAnswer((_) async => true);
     when(() => repo.getSession()).thenAnswer((_) async => {'username': 'budi'});
 
     final controller =
         await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
 
-    await tester.enterText(find.byType(TextField).first, 'budi');
+    await tester.enterText(find.byType(TextField).at(0), 'budi');
+    await tester.enterText(find.byType(TextField).at(1), 'rahasia');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk'));
     await tester.pumpAndSettle();
 
-    verify(() => repo.saveSession(username: 'budi', role: 'Pengguna')).called(1);
+    verify(() => repo.login(username: 'budi', password: 'rahasia')).called(1);
     expect(controller.currentRoute, AppRoute.home);
+  });
+
+  testWidgets('login gagal menampilkan pesan dan tetap di layar login', (tester) async {
+    when(() => repo.login(
+          username: any(named: 'username'),
+          password: any(named: 'password'),
+        )).thenAnswer((_) async => false);
+
+    await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
+
+    await tester.enterText(find.byType(TextField).at(0), 'budi');
+    await tester.enterText(find.byType(TextField).at(1), 'salah');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nama pengguna atau kata sandi salah.'), findsOneWidget);
+    verifyNever(() => repo.getSession());
   });
 
   testWidgets('tombol daftar membuka RegisterScreen', (tester) async {
@@ -67,10 +99,33 @@ void main() {
     expect(find.text('Daftar Akun Baru'), findsOneWidget);
   });
 
-  testWidgets('forgot password menampilkan snackbar', (tester) async {
+  testWidgets('forgot password memanggil server dan menampilkan hasil', (tester) async {
+    when(() => repo.forgotPassword(any())).thenAnswer((_) async => null);
     await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
+
     await tester.tap(find.text('Forgot Password?'));
-    await tester.pump();
-    expect(find.textContaining('Reset kata sandi'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.text('Lupa kata sandi'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextField, 'Nama pengguna'), 'budi');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Kirim'));
+    await tester.pumpAndSettle();
+
+    verify(() => repo.forgotPassword('budi')).called(1);
+    expect(find.textContaining('Kata sandi baru telah dikirim'), findsOneWidget);
+  });
+
+  testWidgets('forgot password menampilkan error server', (tester) async {
+    when(() => repo.forgotPassword(any()))
+        .thenAnswer((_) async => 'Nama pengguna tidak ditemukan.');
+    await pumpScreen(tester, (c) => LoginScreen(controller: c), repo: repo);
+
+    await tester.tap(find.text('Forgot Password?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Nama pengguna'), 'tidakada');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Kirim'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nama pengguna tidak ditemukan.'), findsOneWidget);
   });
 }

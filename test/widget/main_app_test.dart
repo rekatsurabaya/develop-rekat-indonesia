@@ -28,7 +28,7 @@ void main() {
 
   testWidgets('LaporTbcApp memuat data lalu menampilkan home', (tester) async {
     await pumpApp(tester);
-    expect(find.text('rekatindonesia'), findsOneWidget);
+    expect(_laportbcLogo, findsOneWidget);
   });
 
   testWidgets('navigasi dari home ke report lalu back', (tester) async {
@@ -40,7 +40,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
     await tester.pumpAndSettle();
-    expect(find.text('rekatindonesia'), findsOneWidget);
+    expect(_laportbcLogo, findsOneWidget);
   });
 
   testWidgets('PopScope kembali dari route non-home', (tester) async {
@@ -77,3 +77,10 @@ void main() {
     expect(HomeScreen(controller: controller), isNotNull);
   });
 }
+
+final _laportbcLogo = find.byWidgetPredicate(
+  (w) =>
+      w is Image &&
+      w.image is AssetImage &&
+      (w.image as AssetImage).assetName == 'assets/images/laportbc_logo.png',
+);

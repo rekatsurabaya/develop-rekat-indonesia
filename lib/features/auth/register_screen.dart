@@ -19,19 +19,8 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nameCtrl = TextEditingController();
-  final _phoneCtrl = TextEditingController();
-  final _emailCtrl = TextEditingController();
-  final _passCtrl = TextEditingController();
-  String _role = 'Orang Terdampak TBC';
   bool _agreeTos = true;
   bool _submitting = false;
-
-  static const List<String> _roles = [
-    'Orang Terdampak TBC',
-    'Keluarga / Pendamping',
-    'Kader / Pekerja Kesehatan',
-    'Masyarakat Umum',
-  ];
 
   Future<void> _register() async {
     if (!_formKey.currentState!.validate()) return;
@@ -42,38 +31,20 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
     setState(() => _submitting = true);
-    try {
-      await widget.repo.api.post(
-        'user/addApplicant',
-        data: {
-          'communityId': widget.repo.api.config.communityId,
-          'nickName': _nameCtrl.text.trim(),
-          'mobileNumber': _phoneCtrl.text.trim(),
-          'email': _emailCtrl.text.trim(),
-          'password': _passCtrl.text,
-          'userType': _role,
-        },
-      );
-    } catch (_) {
-      // Staging / offline fallback
+    final error = await widget.repo.registerApplicant(nickName: _nameCtrl.text.trim());
+    if (!mounted) return;
+    setState(() => _submitting = false);
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+      return;
     }
-    await widget.repo.saveSession(
-      username: _nameCtrl.text.trim(),
-      role: _role,
-    );
-    if (mounted) {
-      setState(() => _submitting = false);
-      Navigator.of(context).pop();
-      widget.onRegistered();
-    }
+    Navigator.of(context).pop();
+    widget.onRegistered();
   }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
-    _phoneCtrl.dispose();
-    _emailCtrl.dispose();
-    _passCtrl.dispose();
     super.dispose();
   }
 
@@ -89,56 +60,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
             TextFormField(
               controller: _nameCtrl,
               decoration: const InputDecoration(
-                labelText: 'Nama Lengkap / Nama Panggilan',
+                labelText: 'Nama Panggilan',
                 prefixIcon: Icon(Icons.person_outline),
               ),
               validator: (v) =>
                   (v == null || v.trim().isEmpty) ? 'Nama wajib diisi' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _phoneCtrl,
-              keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Nomor HP / WhatsApp',
-                prefixIcon: Icon(Icons.phone_outlined),
-              ),
-              validator: (v) =>
-                  (v == null || v.trim().length < 8) ? 'Nomor HP tidak valid' : null,
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _emailCtrl,
-              keyboardType: TextInputType.emailAddress,
-              decoration: const InputDecoration(
-                labelText: 'Email (Opsional)',
-                prefixIcon: Icon(Icons.email_outlined),
-              ),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              initialValue: _role,
-              decoration: const InputDecoration(
-                labelText: 'Peran Anda',
-                prefixIcon: Icon(Icons.badge_outlined),
-              ),
-              items: _roles
-                  .map((r) => DropdownMenuItem(value: r, child: Text(r)))
-                  .toList(),
-              onChanged: (v) {
-                if (v != null) setState(() => _role = v);
-              },
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _passCtrl,
-              obscureText: true,
-              decoration: const InputDecoration(
-                labelText: 'Kata Sandi',
-                prefixIcon: Icon(Icons.lock_outline),
-              ),
-              validator: (v) =>
-                  (v == null || v.length < 6) ? 'Minimal 6 karakter' : null,
             ),
             const SizedBox(height: 12),
             CheckboxListTile(

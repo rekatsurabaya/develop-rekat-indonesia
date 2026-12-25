@@ -296,10 +296,48 @@ class _ProfileScreenState extends State<ProfileScreen> {
     '> 45 tahun',
   ];
 
+  bool _saving = false;
+
   @override
   void initState() {
     super.initState();
     _nickCtrl.text = widget.controller.session?['username'] ?? '';
+    _loadRemoteProfile();
+  }
+
+  Future<void> _loadRemoteProfile() async {
+    final profile = await widget.controller.repo.fetchProfile();
+    if (profile == null || !mounted) return;
+    setState(() {
+      final nick = profile['nickName']?.toString() ?? '';
+      if (nick.isNotEmpty) _nickCtrl.text = nick;
+      final first = profile['firstName']?.toString() ?? '';
+      if (first.isNotEmpty) _fullNameCtrl.text = first;
+      final age = profile['age']?.toString();
+      if (age != null && _ageGroups.contains(age)) _selectedAgeGroup = age;
+      final avatar = profile['avtaar']?.toString();
+      final idx = avatar == null ? -1 : _avatars.indexOf(avatar);
+      if (idx >= 0) _selectedAvatar = idx;
+    });
+  }
+
+  Future<void> _save() async {
+    final nick = _nickCtrl.text.trim().isEmpty
+        ? (_fullNameCtrl.text.trim().isEmpty ? 'Pengguna' : _fullNameCtrl.text.trim())
+        : _nickCtrl.text.trim();
+    setState(() => _saving = true);
+    final error = await widget.controller.repo.updateProfile(
+      nickName: nick,
+      firstName: _fullNameCtrl.text.trim(),
+      age: _selectedAgeGroup,
+      avatar: _avatars[_selectedAvatar],
+    );
+    if (error == null) await widget.controller.refreshSession();
+    if (!mounted) return;
+    setState(() => _saving = false);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(error ?? 'Profil pengguna disimpan.')),
+    );
   }
 
   @override
@@ -423,19 +461,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           const SizedBox(height: 20),
           Center(
             child: ElevatedButton(
-              onPressed: () async {
-                final nick = _nickCtrl.text.trim().isEmpty
-                    ? (_fullNameCtrl.text.trim().isEmpty ? 'Pengguna' : _fullNameCtrl.text.trim())
-                    : _nickCtrl.text.trim();
-                await widget.controller.repo.saveSession(username: nick, role: 'Pengguna');
-                await widget.controller.refreshSession();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Profil pengguna disimpan.')),
-                  );
-                }
-              },
-              child: const Text('Simpan Profil'),
+              onPressed: _saving ? null : _save,
+              child: Text(_saving ? 'Menyimpan...' : 'Simpan Profil'),
             ),
           ),
         ],

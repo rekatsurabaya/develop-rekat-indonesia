@@ -18,26 +18,71 @@ class ReportScreen extends StatefulWidget {
 
 class _ReportScreenState extends State<ReportScreen> {
   int _tabIndex = 0; // 0 = Laporan, 1 = Tanggapan
-  String? _selectedOption;
+  ServiceItem? _selectedService;
   String _searchQuery = '';
-  final _facilityCtrl = TextEditingController();
-  final _descCtrl = TextEditingController();
   String? _attachmentLabel;
   String? _imagePath;
   bool _submitting = false;
+  bool _loadingServices = true;
+  bool _loadingQuestions = false;
+  String? _loadError;
+  List<ServiceItem> _services = [];
+  List<ServiceQuestion> _questions = [];
+  final Map<int, TextEditingController> _textCtrls = {};
+  final Map<int, String?> _choices = {};
   List<ReportItem> _history = [];
-
-  static const List<String> _options = [
-    'Hambatan terhadap akses layanan',
-    'Keluhan terhadap Enabler',
-    'Stigma dan Diskriminasi',
-    'Layanan Kesehatan Mental',
-  ];
 
   @override
   void initState() {
     super.initState();
+    _loadServices();
     _loadHistory();
+  }
+
+  Future<void> _loadServices() async {
+    setState(() {
+      _loadingServices = true;
+      _loadError = null;
+    });
+    try {
+      final data = await widget.controller.repo.fetchServices();
+      if (mounted) setState(() => _services = data);
+    } catch (_) {
+      if (mounted) {
+        setState(() => _loadError = 'Daftar layanan gagal dimuat. Periksa koneksi lalu coba lagi.');
+      }
+    } finally {
+      if (mounted) setState(() => _loadingServices = false);
+    }
+  }
+
+  Future<void> _selectService(ServiceItem? service) async {
+    for (final c in _textCtrls.values) {
+      c.dispose();
+    }
+    _textCtrls.clear();
+    _choices.clear();
+    setState(() {
+      _selectedService = service;
+      _questions = [];
+      _loadError = null;
+      _loadingQuestions = service != null;
+    });
+    if (service == null) return;
+    try {
+      final q = await widget.controller.repo.fetchServiceQuestions(service.id);
+      if (!mounted) return;
+      setState(() {
+        _questions = q;
+        for (final item in q) {
+          if (!item.hasOptions) _textCtrls[item.id] = TextEditingController();
+        }
+      });
+    } catch (_) {
+      if (mounted) setState(() => _loadError = 'Pertanyaan layanan gagal dimuat. Coba pilih ulang.');
+    } finally {
+      if (mounted) setState(() => _loadingQuestions = false);
+    }
   }
 
   Future<void> _loadHistory() async {
@@ -86,33 +131,50 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> _submit() async {
-    if (_selectedOption == null) {
+    final service = _selectedService;
+    if (service == null) {
       await _showSelectOptionDialog();
       return;
     }
+    final responses = <int, List<String>>{};
+    for (final q in _questions) {
+      final value = q.hasOptions ? (_choices[q.id] ?? '') : (_textCtrls[q.id]?.text.trim() ?? '');
+      if (q.isMandatory && value.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Mohon isi: ${q.question.isEmpty ? q.title : q.question}')),
+        );
+        return;
+      }
+      responses[q.id] = [value];
+    }
     setState(() => _submitting = true);
-    await widget.controller.repo.submitReport(
-      category: _selectedOption!,
-      facilityName: _facilityCtrl.text.trim().isEmpty
-          ? 'Faskes Umum'
-          : _facilityCtrl.text.trim(),
-      region: 'Indonesia',
-      description: _descCtrl.text.trim().isEmpty
-          ? 'Laporan $_selectedOption'
-          : _descCtrl.text.trim(),
+    final item = await widget.controller.repo.submitReport(
+      service: service,
+      questions: _questions,
+      responses: responses,
       imagePath: _imagePath,
     );
     await _loadHistory();
-    if (mounted) {
-      _facilityCtrl.clear();
-      _descCtrl.clear();
-      setState(() {
-        _submitting = false;
-        _attachmentLabel = null;
-        _imagePath = null;
-        _tabIndex = 1;
-      });
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          item.syncStatus == SyncStatus.synced
+              ? 'Laporan terkirim ke server.'
+              : 'Laporan belum terkirim (tersimpan di perangkat). Pastikan sudah masuk dan terhubung internet.',
+        ),
+      ),
+    );
+    for (final c in _textCtrls.values) {
+      c.clear();
     }
+    setState(() {
+      _choices.clear();
+      _submitting = false;
+      _attachmentLabel = null;
+      _imagePath = null;
+      _tabIndex = 1;
+    });
   }
 
   Future<void> _showSelectOptionDialog() async {
@@ -157,8 +219,9 @@ class _ReportScreenState extends State<ReportScreen> {
 
   @override
   void dispose() {
-    _facilityCtrl.dispose();
-    _descCtrl.dispose();
+    for (final c in _textCtrls.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -186,9 +249,9 @@ class _ReportScreenState extends State<ReportScreen> {
 
   Widget _buildLaporanTab() {
     final filteredOptions = _searchQuery.trim().isEmpty
-        ? _options
-        : _options
-            .where((o) => o.toLowerCase().contains(_searchQuery.toLowerCase()))
+        ? _services
+        : _services
+            .where((o) => o.name.toLowerCase().contains(_searchQuery.toLowerCase()))
             .toList();
 
     return Column(
@@ -226,44 +289,73 @@ class _ReportScreenState extends State<ReportScreen> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      DropdownButtonFormField<String>(
-                        initialValue: filteredOptions.contains(_selectedOption)
-                            ? _selectedOption
-                            : null,
-                        hint: const Text('Silakan pilih salah satu opsi'),
-                        decoration: const InputDecoration(
-                          border: UnderlineInputBorder(),
-                          enabledBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(color: AppColors.borderLight),
-                          ),
-                          filled: false,
-                          contentPadding: EdgeInsets.symmetric(vertical: 8),
-                        ),
-                        items: filteredOptions
-                            .map((o) => DropdownMenuItem(value: o, child: Text(o)))
-                            .toList(),
-                        onChanged: (v) => setState(() => _selectedOption = v),
-                      ),
-                      if (_selectedOption != null) ...[
-                        const SizedBox(height: 16),
-                        TextField(
-                          controller: _facilityCtrl,
+                      if (_loadingServices)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else
+                        DropdownButtonFormField<ServiceItem>(
+                          isExpanded: true,
+                          initialValue: filteredOptions.contains(_selectedService)
+                              ? _selectedService
+                              : null,
+                          hint: const Text('Silakan pilih salah satu opsi'),
                           decoration: const InputDecoration(
-                            labelText: 'Lokasi / Nama Faskes',
                             border: UnderlineInputBorder(),
+                            enabledBorder: UnderlineInputBorder(
+                              borderSide: BorderSide(color: AppColors.borderLight),
+                            ),
                             filled: false,
+                            contentPadding: EdgeInsets.symmetric(vertical: 8),
                           ),
+                          items: filteredOptions
+                              .map((o) => DropdownMenuItem(value: o, child: Text(o.name)))
+                              .toList(),
+                          onChanged: _selectService,
                         ),
-                        const SizedBox(height: 12),
-                        TextField(
-                          controller: _descCtrl,
-                          maxLines: 3,
-                          decoration: const InputDecoration(
-                            labelText: 'Ceritakan detail kendala / hambatan',
-                            border: UnderlineInputBorder(),
-                            filled: false,
+                      if (_loadError != null) ...[
+                        const SizedBox(height: 10),
+                        Text(_loadError!, style: const TextStyle(color: AppColors.coralRed)),
+                        TextButton(
+                          onPressed: _selectedService == null
+                              ? _loadServices
+                              : () => _selectService(_selectedService),
+                          child: const Text('Coba lagi'),
+                        ),
+                      ],
+                      if (_loadingQuestions)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Center(child: CircularProgressIndicator()),
+                        ),
+                      for (final q in _questions) ...[
+                        const SizedBox(height: 14),
+                        if (q.hasOptions)
+                          DropdownButtonFormField<String>(
+                            isExpanded: true,
+                            initialValue: _choices[q.id],
+                            decoration: InputDecoration(
+                              labelText: '${q.question.isEmpty ? q.title : q.question}${q.isMandatory ? ' *' : ''}',
+                              border: const UnderlineInputBorder(),
+                              filled: false,
+                            ),
+                            items: q.options.entries
+                                .map((e) => DropdownMenuItem(value: e.key, child: Text(e.value)))
+                                .toList(),
+                            onChanged: (v) => setState(() => _choices[q.id] = v),
+                          )
+                        else
+                          TextField(
+                            controller: _textCtrls[q.id],
+                            maxLines: 3,
+                            minLines: 1,
+                            decoration: InputDecoration(
+                              labelText: '${q.question.isEmpty ? q.title : q.question}${q.isMandatory ? ' *' : ''}',
+                              border: const UnderlineInputBorder(),
+                              filled: false,
+                            ),
                           ),
-                        ),
                       ],
                       if (_attachmentLabel != null) ...[
                         const SizedBox(height: 10),

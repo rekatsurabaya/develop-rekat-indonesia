@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/lapor_repository.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/cms_comments.dart';
+import '../../core/widgets/cms_like_button.dart';
 import '../../core/widgets/cms_banner_card.dart';
 import '../../core/widgets/lapor_shell.dart';
 
@@ -154,13 +156,16 @@ class _InformationScreenState extends State<InformationScreen> {
                 node.contentName,
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 12),
+              CmsLikeButton(repo: widget.controller.repo, node: node),
+              const SizedBox(height: 4),
               Text(
                 node.plainDescription.isEmpty
                     ? 'Informasi edukasi TBC.'
                     : node.plainDescription,
                 style: const TextStyle(fontSize: 14.5, height: 1.6),
               ),
+              const Divider(height: 32),
+              CmsComments(repo: widget.controller.repo, node: node),
             ],
           ),
         ),

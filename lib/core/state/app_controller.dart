@@ -41,6 +41,8 @@ class AppController extends ChangeNotifier {
     session = await repo.getSession();
     ready = true;
     notifyListeners();
+    // Fire-and-forget: re-send reports that failed earlier; never block startup.
+    repo.retryPendingReports().catchError((Object _) {});
   }
 
   void navigateTo(AppRoute route) {

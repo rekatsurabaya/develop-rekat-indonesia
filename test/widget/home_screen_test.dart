@@ -22,7 +22,7 @@ void main() {
       when(() => repo.getSession()).thenAnswer((_) async => null);
       await pumpScreen(tester, (c) => HomeScreen(controller: c), repo: repo);
 
-      expect(find.text('rekatindonesia'), findsOneWidget);
+      expect(_laportbcLogo, findsOneWidget);
       expect(find.text('Kenali Hak Anda'), findsOneWidget);
       expect(find.text('Mendapatkan informasi'), findsOneWidget);
       expect(find.text('Dapatkan Akses'), findsOneWidget);
@@ -140,3 +140,10 @@ void main() {
     expect(f.name, 'Fasilitas');
   });
 }
+
+final _laportbcLogo = find.byWidgetPredicate(
+  (w) =>
+      w is Image &&
+      w.image is AssetImage &&
+      (w.image as AssetImage).assetName == 'assets/images/laportbc_logo.png',
+);

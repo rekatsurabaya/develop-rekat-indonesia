@@ -16,13 +16,9 @@ class _InboxScreenState extends State<InboxScreen>
   late final TabController _tabController;
   List<ReportItem> _items = [];
   bool _loading = true;
+  bool _fromServer = true;
 
-  static const List<String> _statuses = [
-    'Open',
-    'Validated',
-    'Resolved',
-    'Declined',
-  ];
+  static const List<String> _statuses = LaporRepository.inboxStatuses;
 
   @override
   void initState() {
@@ -32,10 +28,12 @@ class _InboxScreenState extends State<InboxScreen>
   }
 
   Future<void> _load() async {
-    final data = await widget.repo.fetchReports();
+    setState(() => _loading = true);
+    final result = await widget.repo.fetchInbox();
     if (mounted) {
       setState(() {
-        _items = data;
+        _items = result.items;
+        _fromServer = result.fromServer;
         _loading = false;
       });
     }
@@ -52,6 +50,13 @@ class _InboxScreenState extends State<InboxScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text('Kotak Masuk Laporan'),
+        actions: [
+          IconButton(
+            tooltip: 'Muat ulang',
+            icon: const Icon(Icons.refresh),
+            onPressed: _load,
+          ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
@@ -61,7 +66,20 @@ class _InboxScreenState extends State<InboxScreen>
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
-          : TabBarView(
+          : Column(
+              children: [
+                if (!_fromServer)
+                  Container(
+                    width: double.infinity,
+                    color: Colors.orange.shade100,
+                    padding: const EdgeInsets.all(10),
+                    child: const Text(
+                      'Riwayat dari server tidak dapat dimuat. Menampilkan laporan di perangkat ini saja.',
+                      style: TextStyle(color: AppColors.textDark, fontSize: 13),
+                    ),
+                  ),
+                Expanded(
+                  child: TabBarView(
               controller: _tabController,
               children: _statuses.map((status) {
                 final filtered = _items
@@ -89,11 +107,17 @@ class _InboxScreenState extends State<InboxScreen>
                           style: const TextStyle(color: AppColors.textMuted),
                         ),
                         isThreeLine: true,
+                        trailing: item.syncStatus == SyncStatus.pendingSync
+                            ? const Chip(label: Text('Belum terkirim'))
+                            : null,
                       ),
                     );
                   },
                 );
               }).toList(),
+                  ),
+                ),
+              ],
             ),
     );
   }

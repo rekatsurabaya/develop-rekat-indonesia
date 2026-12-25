@@ -44,8 +44,15 @@ class ApiClient {
     Map<String, dynamic>? data,
   }) async {
     final payload = data ?? <String, dynamic>{};
-    if (!config.encryptRequests || config.aesPassphrase.isEmpty) {
+    if (!config.encryptRequests) {
       return _dio.post(path, data: payload);
+    }
+    if (config.aesPassphrase.isEmpty) {
+      throw StateError(
+        'AES_PASSPHRASE kosong: build production wajib memakai '
+        '--dart-define=AES_PASSPHRASE=<secret>. Request tidak dikirim '
+        'agar data tidak bocor sebagai plaintext.',
+      );
     }
 
     final salt = _aesUtil.generateRandomHex();

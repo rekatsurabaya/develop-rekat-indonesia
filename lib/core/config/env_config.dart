@@ -15,7 +15,7 @@ class EnvConfig {
     required this.communityId,
     required this.defaultLanguageId,
     required this.whatsappHotlineUrl,
-    this.aesPassphrase = 'dure@techno',
+    required this.aesPassphrase,
     this.encryptRequests = false,
   });
 
@@ -23,9 +23,13 @@ class EnvConfig {
 
   static const String lprCommunityId = 'f0444753f024c3b7f7ca4c8de00a51cc';
   static const String hotlineUrl = 'https://wa.link/182zk0';
+
+  /// Must be supplied at build time via `--dart-define=AES_PASSPHRASE=...`.
+  /// There is no production-safe default: an empty value here means the
+  /// build pipeline forgot to inject the real secret, which must fail loudly
+  /// instead of silently shipping a guessable key.
   static const String defaultPassphrase = String.fromEnvironment(
     'AES_PASSPHRASE',
-    defaultValue: 'dure@techno',
   );
 
   /// Staging points to local isolated server (safe, never touches production DB).
@@ -49,4 +53,17 @@ class EnvConfig {
     aesPassphrase: defaultPassphrase,
     encryptRequests: true,
   );
+
+  /// Returns [production] but throws if the build did not inject a real
+  /// AES passphrase, so a misconfigured release build fails at startup
+  /// instead of silently shipping with a guessable/empty key.
+  static EnvConfig get productionChecked {
+    if (defaultPassphrase.isEmpty) {
+      throw StateError(
+        'AES_PASSPHRASE was not provided at build time. '
+        'Build with --dart-define=AES_PASSPHRASE=<secret> for production.',
+      );
+    }
+    return production;
+  }
 }

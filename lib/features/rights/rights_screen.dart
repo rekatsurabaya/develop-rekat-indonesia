@@ -3,6 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/data/lapor_repository.dart';
 import '../../core/state/app_controller.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/cms_comments.dart';
+import '../../core/widgets/cms_like_button.dart';
 import '../../core/widgets/cms_banner_card.dart';
 import '../../core/widgets/lapor_shell.dart';
 
@@ -137,7 +139,8 @@ class _RightsScreenState extends State<RightsScreen> {
                 node.contentName,
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
-              const SizedBox(height: 12),
+              CmsLikeButton(repo: widget.controller.repo, node: node),
+              const SizedBox(height: 4),
               Text(
                 node.plainDescription.isEmpty
                     ? 'Konten hak pasien TBC.'
@@ -155,6 +158,8 @@ class _RightsScreenState extends State<RightsScreen> {
                 icon: const Icon(Icons.picture_as_pdf),
                 label: const Text('Buka Dokumen Deklarasi Hak TB'),
               ),
+              const Divider(height: 32),
+              CmsComments(repo: widget.controller.repo, node: node),
             ],
           ),
         ),

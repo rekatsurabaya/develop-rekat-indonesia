@@ -65,35 +65,18 @@ class HomeScreen extends StatelessWidget {
           SafeArea(
             child: Column(
               children: [
-                // Top Header matching 04_home_main.png (perfectly centered logo)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 0),
                   child: SizedBox(
-                    height: 70,
+                    height: 96,
                     child: Stack(
                       alignment: Alignment.center,
                       children: [
                         Center(
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Image.asset(
-                                'assets/images/rekat_logo.png',
-                                height: 50,
-                                fit: BoxFit.contain,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                'rekatindonesia',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: isDark
-                                      ? AppColors.white
-                                      : AppColors.textDark,
-                                ),
-                              ),
-                            ],
+                          child: Image.asset(
+                            'assets/images/laportbc_logo.png',
+                            height: 88,
+                            fit: BoxFit.contain,
                           ),
                         ),
                         Row(
@@ -145,13 +128,13 @@ class HomeScreen extends StatelessWidget {
                 // 2x3 Grid of 6 White Cards
                 Expanded(
                   child: GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(22, 12, 22, 16),
+                    padding: const EdgeInsets.fromLTRB(26, 12, 26, 16),
                     itemCount: cards.length,
                     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       crossAxisSpacing: 16,
                       mainAxisSpacing: 16,
-                      childAspectRatio: 1.04,
+                      childAspectRatio: 1.08,
                     ),
                     itemBuilder: (context, idx) {
                       final item = cards[idx];
@@ -233,8 +216,8 @@ class _HomeCard extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 item.svgAsset,
-                width: 48,
-                height: 48,
+                width: 56,
+                height: 56,
                 colorFilter: const ColorFilter.mode(
                   AppColors.coralRed,
                   BlendMode.srcIn,
@@ -247,8 +230,8 @@ class _HomeCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
                   color: isDark ? AppColors.white : AppColors.textDark,
                 ),
               ),

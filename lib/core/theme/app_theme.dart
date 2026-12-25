@@ -2,12 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   // Light Theme (Default Lapor TBC V 1.0.10)
-  static const Color lightBg = Color(0xFFF5F3F0);
-  static const Color pageBg = Color(0xFFF7F7F7);
+  static const Color lightBg = Color(0xFFF8F2F2);
+  static const Color pageBg = Color(0xFFF1F3F6);
   static const Color white = Color(0xFFFFFFFF);
-  static const Color coralRed = Color(0xFFEB3B33);
-  static const Color toscaGreen = Color(0xFF17B890);
-  static const Color textDark = Color(0xFF212121);
+  static const Color coralRed = Color(0xFFEC3838);
+  static const Color toscaGreen = Color(0xFF2DD1A1);
+  static const Color textDark = Color(0xFF1D2028);
   static const Color textMuted = Color(0xFF757575);
   static const Color pillBg = Color(0xFFEEEEEE);
   static const Color chipGrey = Color(0xFFD9DADC);
@@ -25,6 +25,7 @@ class AppTheme {
   static ThemeData lightTheme() {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Karla',
       brightness: Brightness.light,
       scaffoldBackgroundColor: AppColors.pageBg,
       colorScheme: const ColorScheme.light(
@@ -88,6 +89,7 @@ class AppTheme {
   static ThemeData darkTheme() {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Karla',
       brightness: Brightness.dark,
       scaffoldBackgroundColor: AppColors.darkBg,
       colorScheme: const ColorScheme.dark(

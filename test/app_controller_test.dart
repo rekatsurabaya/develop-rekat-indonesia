@@ -112,8 +112,10 @@ void main() {
     test('bootstrap memuat session dan set ready', () async {
       when(() => repo.getSession())
           .thenAnswer((_) async => {'username': 'budi', 'role': 'user'});
+      when(() => repo.retryPendingReports()).thenAnswer((_) async {});
       final c = buildController();
       await c.bootstrap();
+      verify(() => repo.retryPendingReports()).called(1);
       expect(c.ready, isTrue);
       expect(c.session?['username'], 'budi');
     });

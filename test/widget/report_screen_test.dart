@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lapor_tbc_flutter/core/data/lapor_repository.dart';
 import 'package:lapor_tbc_flutter/features/report/report_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,6 +16,21 @@ void main() {
     repo = buildRepo();
     registerFallbackValues();
     when(() => repo.fetchReports()).thenAnswer((_) async => []);
+    when(() => repo.fetchServices()).thenAnswer((_) async => const [
+          ServiceItem(id: 1, name: 'Hambatan terhadap akses layanan'),
+          ServiceItem(id: 2, name: 'Stigma dan Diskriminasi'),
+        ]);
+    when(() => repo.fetchServiceQuestions(any())).thenAnswer((_) async => const [
+          ServiceQuestion(
+            id: 11,
+            title: 'Detail',
+            question: 'Ceritakan detail',
+            type: 'text',
+            options: {},
+            isMandatory: true,
+            sequenceId: 1,
+          ),
+        ]);
   });
 
   Future<void> pumpReport(WidgetTester tester) async {
@@ -62,17 +78,38 @@ void main() {
     expect(find.text('Stigma dan Diskriminasi'), findsWidgets);
   });
 
-  testWidgets('mengirim laporan dengan opsi terpilih', (tester) async {
+  testWidgets('mengirim laporan memakai layanan dan jawaban dari server', (tester) async {
     when(() => repo.submitReport(
-          category: any(named: 'category'),
-          facilityName: any(named: 'facilityName'),
-          region: any(named: 'region'),
-          description: any(named: 'description'),
+          service: any(named: 'service'),
+          questions: any(named: 'questions'),
+          responses: any(named: 'responses'),
           imagePath: any(named: 'imagePath'),
-        )).thenAnswer((invocation) async => sampleReport(
-          category: invocation.namedArguments[#category] as String,
-        ));
+        )).thenAnswer((_) async => sampleReport());
 
+    await pumpReport(tester);
+
+    await tester.tap(find.text('Silakan pilih salah satu opsi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hambatan terhadap akses layanan').last);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.widgetWithText(TextField, 'Ceritakan detail *'), 'Obat habis');
+    await tester.tap(find.text('Kirim'));
+    await tester.pumpAndSettle();
+
+    final captured = verify(() => repo.submitReport(
+          service: captureAny(named: 'service'),
+          questions: any(named: 'questions'),
+          responses: captureAny(named: 'responses'),
+          imagePath: any(named: 'imagePath'),
+        )).captured;
+    expect((captured[0] as ServiceItem).id, 1);
+    expect(captured[1], {
+      11: ['Obat habis'],
+    });
+  });
+
+  testWidgets('pertanyaan wajib kosong menahan pengiriman', (tester) async {
     await pumpReport(tester);
 
     await tester.tap(find.text('Silakan pilih salah satu opsi'));
@@ -83,13 +120,21 @@ void main() {
     await tester.tap(find.text('Kirim'));
     await tester.pumpAndSettle();
 
-    verify(() => repo.submitReport(
-          category: any(named: 'category'),
-          facilityName: any(named: 'facilityName'),
-          region: any(named: 'region'),
-          description: any(named: 'description'),
+    expect(find.textContaining('Mohon isi'), findsOneWidget);
+    verifyNever(() => repo.submitReport(
+          service: any(named: 'service'),
+          questions: any(named: 'questions'),
+          responses: any(named: 'responses'),
           imagePath: any(named: 'imagePath'),
-        )).called(1);
+        ));
+  });
+
+  testWidgets('gagal memuat layanan menampilkan error dan coba lagi', (tester) async {
+    when(() => repo.fetchServices()).thenThrow(StateError('offline'));
+    await pumpReport(tester);
+
+    expect(find.textContaining('Daftar layanan gagal dimuat'), findsOneWidget);
+    expect(find.text('Coba lagi'), findsOneWidget);
   });
 
   testWidgets('menampilkan riwayat laporan di tab tanggapan', (tester) async {
@@ -107,6 +152,9 @@ void main() {
     when(() => repo.fetchReports()).thenAnswer(
       (_) async => [sampleReport(facilityName: 'Puskesmas Sehat')],
     );
+    when(() => repo.fetchInbox()).thenAnswer(
+      (_) async => InboxResult([sampleReport(facilityName: 'Puskesmas Sehat')], fromServer: true),
+    );
 
     await pumpReport(tester);
     await tester.tap(find.text('Tanggapan'));
@@ -116,5 +164,24 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Kotak Masuk Laporan'), findsOneWidget);
+  });
+
+  testWidgets('inbox memberi peringatan saat riwayat server tidak dapat dimuat', (tester) async {
+    when(() => repo.fetchReports()).thenAnswer((_) async => []);
+    when(() => repo.fetchInbox()).thenAnswer(
+      (_) async => InboxResult(
+        [sampleReport(facilityName: 'Lokal Saja').copyWith(syncStatus: SyncStatus.pendingSync)],
+        fromServer: false,
+      ),
+    );
+
+    await pumpReport(tester);
+    await tester.tap(find.text('Tanggapan'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Lihat per status'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Riwayat dari server tidak dapat dimuat'), findsOneWidget);
+    expect(find.text('Belum terkirim'), findsOneWidget);
   });
 }

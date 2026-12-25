@@ -34,28 +34,25 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    if (_userCtrl.text.trim().isEmpty) {
+    final username = _userCtrl.text.trim();
+    final password = _passCtrl.text;
+    if (username.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Masukkan Nama Pengguna terlebih dahulu.')),
       );
       return;
     }
-    setState(() => _loading = true);
-    final username = _userCtrl.text.trim();
-    final password = _passCtrl.text;
-    var ok = true;
-    if (password.trim().isNotEmpty) {
-      ok = await widget.controller.repo.login(
-        username: username,
-        password: password,
+    if (password.trim().isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Masukkan Kata Sandi terlebih dahulu.')),
       );
-    } else {
-      await widget.controller.repo.saveSession(
-        username: username,
-        role: 'Pengguna',
-      );
+      return;
     }
-
+    setState(() => _loading = true);
+    final ok = await widget.controller.repo.login(
+      username: username,
+      password: password,
+    );
     if (!ok) {
       if (mounted) {
         setState(() => _loading = false);
@@ -71,6 +68,23 @@ class _LoginScreenState extends State<LoginScreen> {
       setState(() => _loading = false);
       widget.controller.navigateTo(AppRoute.home);
     }
+  }
+
+  Future<void> _forgotPassword() async {
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _ForgotPasswordDialog(initialName: _userCtrl.text.trim()),
+    );
+    if (name == null || name.isEmpty || !mounted) return;
+    final error = await widget.controller.repo.forgotPassword(name);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          error ?? 'Kata sandi baru telah dikirim ke email akun. Periksa kotak masuk Anda.',
+        ),
+      ),
+    );
   }
 
   @override
@@ -157,13 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Reset kata sandi dapat diproses via server staging/email terdaftar.'),
-                  ),
-                );
-              },
+              onPressed: _forgotPassword,
               child: const Text(
                 'Forgot Password?',
                 style: TextStyle(color: AppColors.textDark),
@@ -172,6 +180,54 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ForgotPasswordDialog extends StatefulWidget {
+  final String initialName;
+
+  const _ForgotPasswordDialog({required this.initialName});
+
+  @override
+  State<_ForgotPasswordDialog> createState() => _ForgotPasswordDialogState();
+}
+
+class _ForgotPasswordDialogState extends State<_ForgotPasswordDialog> {
+  late final TextEditingController _ctrl = TextEditingController(text: widget.initialName);
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Lupa kata sandi'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Server akan membuat kata sandi baru dan mengirimkannya ke email '
+            'akun ini. Kata sandi lama langsung tidak berlaku.',
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _ctrl,
+            decoration: const InputDecoration(labelText: 'Nama pengguna'),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+        ElevatedButton(
+          onPressed: () => Navigator.pop(context, _ctrl.text.trim()),
+          child: const Text('Kirim'),
+        ),
+      ],
     );
   }
 }

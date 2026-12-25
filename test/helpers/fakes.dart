@@ -12,4 +12,9 @@ void registerFallbackValues() {
   registerFallbackValue(<String, dynamic>{});
   registerFallbackValue('');
   registerFallbackValue(0);
+  registerFallbackValue(const ServiceItem(id: 0, name: ''));
+  registerFallbackValue(<ServiceQuestion>[]);
+  registerFallbackValue(<int, List<String>>{});
+  registerFallbackValue(const SurveyItem(id: 0, name: ''));
+  registerFallbackValue(<SurveySectionData>[]);
 }

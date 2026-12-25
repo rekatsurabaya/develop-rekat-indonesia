@@ -3,7 +3,7 @@ import 'package:lapor_tbc_flutter/core/network/aes_util.dart';
 
 void main() {
   const aes = AesUtil();
-  const passphrase = 'dure@techno';
+  const passphrase = 'test-passphrase';
 
   test('generateRandomHex menghasilkan 32 karakter hex (16 byte)', () {
     final salt = aes.generateRandomHex();

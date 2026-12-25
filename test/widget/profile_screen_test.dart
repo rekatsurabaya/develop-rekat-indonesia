@@ -162,12 +162,15 @@ void main() {
   });
 
   group('ProfileScreen', () {
-    testWidgets('memuat nickname dari sesi dan menyimpan profil', (tester) async {
+    testWidgets('memuat nickname dari sesi dan menyimpan profil ke server', (tester) async {
       when(() => repo.getSession()).thenAnswer((_) async => null);
-      when(() => repo.saveSession(
-            username: any(named: 'username'),
-            role: any(named: 'role'),
-          )).thenAnswer((_) async {});
+      when(() => repo.fetchProfile()).thenAnswer((_) async => null);
+      when(() => repo.updateProfile(
+            nickName: any(named: 'nickName'),
+            firstName: any(named: 'firstName'),
+            age: any(named: 'age'),
+            avatar: any(named: 'avatar'),
+          )).thenAnswer((_) async => null);
 
       final controller =
           await pumpScreen(tester, (c) => ProfileScreen(controller: c), repo: repo);
@@ -179,13 +182,48 @@ void main() {
       await tester.tap(find.text('Simpan Profil'));
       await tester.pumpAndSettle();
 
-      verify(() => repo.saveSession(username: any(named: 'username'), role: 'Pengguna'))
-          .called(1);
+      verify(() => repo.updateProfile(
+            nickName: any(named: 'nickName'),
+            firstName: any(named: 'firstName'),
+            age: any(named: 'age'),
+            avatar: any(named: 'avatar'),
+          )).called(1);
       expect(find.text('Profil pengguna disimpan.'), findsOneWidget);
+    });
+
+    testWidgets('error dari server ditampilkan, bukan "disimpan"', (tester) async {
+      when(() => repo.getSession()).thenAnswer((_) async => null);
+      when(() => repo.fetchProfile()).thenAnswer((_) async => null);
+      when(() => repo.updateProfile(
+            nickName: any(named: 'nickName'),
+            firstName: any(named: 'firstName'),
+            age: any(named: 'age'),
+            avatar: any(named: 'avatar'),
+          )).thenAnswer((_) async => 'Masuk atau daftar terlebih dahulu agar profil tersimpan di server.');
+
+      await pumpScreen(tester, (c) => ProfileScreen(controller: c), repo: repo);
+      await tester.tap(find.text('Simpan Profil'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Masuk atau daftar terlebih dahulu'), findsOneWidget);
+      expect(find.text('Profil pengguna disimpan.'), findsNothing);
+    });
+
+    testWidgets('profil dari server mengisi nickname dan nama', (tester) async {
+      when(() => repo.getSession()).thenAnswer((_) async => null);
+      when(() => repo.fetchProfile()).thenAnswer(
+        (_) async => {'nickName': 'Budi Server', 'firstName': 'Budi Santoso'},
+      );
+
+      await pumpScreen(tester, (c) => ProfileScreen(controller: c), repo: repo);
+
+      expect(find.text('Budi Server'), findsOneWidget);
+      expect(find.text('Budi Santoso'), findsOneWidget);
     });
 
     testWidgets('memilih avatar dan umur', (tester) async {
       when(() => repo.getSession()).thenAnswer((_) async => null);
+      when(() => repo.fetchProfile()).thenAnswer((_) async => null);
       await pumpScreen(tester, (c) => ProfileScreen(controller: c), repo: repo);
 
       await tester.tap(find.byType(GestureDetector).first);

@@ -17,7 +17,7 @@ void main() {
     await tester.pumpWidget(const LaporTbcApp(config: EnvConfig.staging));
     await tester.pumpAndSettle();
 
-    expect(find.text('rekatindonesia'), findsOneWidget);
+    expect(_laportbcLogo, findsOneWidget);
     expect(find.text('Kenali Hak Anda'), findsOneWidget);
     expect(find.text('Mendapatkan informasi'), findsOneWidget);
     expect(find.text('Dapatkan Akses'), findsOneWidget);
@@ -48,3 +48,10 @@ void main() {
     expect(cmsInfo['status'], 200);
   });
 }
+
+final _laportbcLogo = find.byWidgetPredicate(
+  (w) =>
+      w is Image &&
+      w.image is AssetImage &&
+      (w.image as AssetImage).assetName == 'assets/images/laportbc_logo.png',
+);

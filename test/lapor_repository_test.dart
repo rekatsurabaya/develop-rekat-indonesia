@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lapor_tbc_flutter/core/config/env_config.dart';
 import 'package:lapor_tbc_flutter/core/data/lapor_repository.dart';
@@ -19,6 +20,7 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues({});
+    FlutterSecureStorage.setMockInitialValues({});
     dio = MockDio();
     registerFallbackValues();
     when(() => dio.options).thenReturn(BaseOptions());
@@ -27,6 +29,33 @@ void main() {
     );
   });
 
+  const service = ServiceItem(id: 7, name: 'Hambatan Layanan');
+  const questions = [
+    ServiceQuestion(
+      id: 11,
+      title: 'Faskes',
+      question: 'Nama faskes',
+      type: 'text',
+      options: {},
+      isMandatory: true,
+      sequenceId: 1,
+    ),
+  ];
+  const responses = {
+    11: ['Puskesmas A'],
+  };
+
+  Future<ReportItem> submit() => repo.submitReport(
+        service: service,
+        questions: questions,
+        responses: responses,
+      );
+
+  Response<dynamic> okResponse() => Response<dynamic>(
+        requestOptions: RequestOptions(path: 'x'),
+        data: {'status': 200},
+      );
+
   group('laporan lokal', () {
     test('fetchReports kosong saat belum ada data', () async {
       expect(await repo.fetchReports(), isEmpty);
@@ -34,38 +63,376 @@ void main() {
 
     test('submitReport menyimpan lalu fetchReports mengembalikan terbaru dulu',
         () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      await submit();
       await repo.submitReport(
-        category: 'Hambatan Layanan',
-        facilityName: 'Puskesmas A',
-        region: 'Jakarta',
-        description: 'pertama',
-      );
-      await repo.submitReport(
-        category: 'Hambatan Layanan',
-        facilityName: 'Puskesmas B',
-        region: 'Bandung',
-        description: 'kedua',
+        service: const ServiceItem(id: 8, name: 'Stigma'),
+        questions: questions,
+        responses: const {
+          11: ['Puskesmas B'],
+        },
       );
 
       final reports = await repo.fetchReports();
       expect(reports.length, 2);
-      expect(reports.first.facilityName, 'Puskesmas B');
+      expect(reports.first.category, 'Stigma');
+      expect(reports.first.description, 'Puskesmas B');
       expect(reports.first.status, 'Open');
     });
 
-    test('submitReport tetap menyimpan walau backend gagal', () async {
-      when(
-        () => dio.post(any(), data: any(named: 'data')),
-      ).thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
-
-      final item = await repo.submitReport(
-        category: 'Kategori',
-        facilityName: 'Fasilitas',
-        region: 'Wilayah',
-        description: 'deskripsi',
-      );
-      expect(item.facilityName, 'Fasilitas');
+    test('submitReport menolak kirim ke server tanpa login (pendingSync)', () async {
+      final item = await submit();
+      expect(item.syncStatus, SyncStatus.pendingSync);
+      verifyNever(() => dio.post(any(), data: any(named: 'data')));
       expect((await repo.fetchReports()).length, 1);
+    });
+
+    test('submitReport tetap menyimpan walau backend gagal', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
+
+      final item = await submit();
+      expect(item.syncStatus, SyncStatus.pendingSync);
+      expect((await repo.fetchReports()).length, 1);
+    });
+
+    test('submitReport mengirim payload addCaseForService sesuai kontrak backend', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+
+      final item = await submit();
+      expect(item.syncStatus, SyncStatus.synced);
+
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data')),
+      ).captured;
+      expect(captured[0], 'caseSetForService/addCaseForService');
+      final body = captured[1] as Map<String, dynamic>;
+      expect(body['userId'], 5);
+      expect(body['serviceId'], 7);
+      expect(body['communityId'], EnvConfig.staging.communityId);
+      final qr = (body['questionResponse'] as List).single as Map<String, dynamic>;
+      expect(qr['serviceQuestionId'], 11);
+      expect(qr['response'], {'value': ['Puskesmas A']});
+    });
+
+    test('submitReport berstatus pendingSync saat backend membalas non-200', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data'))).thenAnswer(
+        (_) async => Response<dynamic>(
+          requestOptions: RequestOptions(path: 'x'),
+          data: {'status': 500},
+        ),
+      );
+      expect((await submit()).syncStatus, SyncStatus.pendingSync);
+    });
+
+    test('retryPendingReports mengirim ulang laporan tertunda hingga synced', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
+      await submit();
+      expect((await repo.fetchReports()).single.syncStatus, SyncStatus.pendingSync);
+
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+      await repo.retryPendingReports();
+
+      expect((await repo.fetchReports()).single.syncStatus, SyncStatus.synced);
+    });
+  });
+
+  group('survei', () {
+    const survey = SurveyItem(id: 3, name: 'Survei Uji');
+    const sections = [
+      SurveySectionData(id: 30, name: 'B1', questions: [
+        ServiceQuestion(
+          id: 300,
+          title: 'T',
+          question: 'Pertanyaan',
+          type: 'text',
+          options: {},
+          isMandatory: false,
+          sequenceId: 1,
+        ),
+      ]),
+    ];
+    const answers = {
+      300: ['jawab'],
+    };
+
+    test('submitSurvey mengirim kontrak addCaseSetForSurvey yang valid', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+
+      final sent = await repo.submitSurvey(survey: survey, sections: sections, responses: answers);
+      expect(sent, isTrue);
+
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data')),
+      ).captured;
+      expect(captured[0], 'caseSetSurvey/addCaseSetForSurvey');
+      final body = captured[1] as Map<String, dynamic>;
+      expect(body['userId'], 5);
+      expect(body['surveyId'], 3);
+      expect(body['sectionId'], 30);
+      final qr = (body['questionResponse'] as List).single as Map<String, dynamic>;
+      expect(qr['surveySectionQuestionId'], 300);
+      expect(qr['response'], {'value': ['jawab']});
+      expect(await repo.pendingSurveyCount(), 0);
+    });
+
+    test('submitSurvey tanpa login masuk antrean dan tidak memanggil server', () async {
+      final sent = await repo.submitSurvey(survey: survey, sections: sections, responses: answers);
+      expect(sent, isFalse);
+      expect(await repo.pendingSurveyCount(), 1);
+      verifyNever(() => dio.post(any(), data: any(named: 'data')));
+    });
+
+    test('retryPendingReports mengirim ulang survei yang tertunda', () async {
+      await repo.submitSurvey(survey: survey, sections: sections, responses: answers);
+      expect(await repo.pendingSurveyCount(), 1);
+
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+      await repo.retryPendingReports();
+
+      expect(await repo.pendingSurveyCount(), 0);
+    });
+
+    test('survei multi-bagian memakai endpoint MultipleSections', () async {
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+      final two = [
+        sections.first,
+        const SurveySectionData(id: 31, name: 'B2', questions: []),
+      ];
+
+      await repo.submitSurvey(survey: survey, sections: two, responses: answers);
+
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data')),
+      ).captured;
+      expect(captured[0], 'caseSetSurvey/addCaseSetForSurveyWithMultipleSections');
+      expect((captured[1] as Map)['sectionId'], [30, 31]);
+    });
+  });
+
+  group('akun (registrasi dan kata sandi)', () {
+    late LaporRepository prod;
+
+    DioException httpError(int code) => DioException(
+          requestOptions: RequestOptions(path: 'x'),
+          response: Response<dynamic>(
+            requestOptions: RequestOptions(path: 'x'),
+            statusCode: code,
+            data: {'message': 'x'},
+          ),
+          type: DioExceptionType.badResponse,
+        );
+
+    setUp(() {
+      prod = LaporRepository(
+        api: ApiClient(
+          config: EnvConfig(
+        env: AppEnvironment.production,
+        baseUrl: EnvConfig.production.baseUrl,
+        communityId: EnvConfig.lprCommunityId,
+        defaultLanguageId: 43,
+        whatsappHotlineUrl: EnvConfig.hotlineUrl,
+        aesPassphrase: 'test-secret',
+        encryptRequests: true,
+      ),
+          dio: dio,
+        ),
+      );
+    });
+
+    test('registerApplicant mengirim kontrak addApplicant dan menyimpan sesi', () async {
+      when(() => dio.post(any(), data: any(named: 'data', that: isNotNull),
+              options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {
+                  'status': 200,
+                  'data': {'userId': 77, 'roleType': 'Applicant', 'userName': 'budi'},
+                },
+              ));
+
+      final error = await prod.registerApplicant(nickName: 'budi');
+
+      expect(error, isNull);
+      final session = await prod.getSession();
+      expect(session?['userId'], '77');
+      expect(session?['role'], 'Applicant');
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data'), options: captureAny(named: 'options')),
+      ).captured;
+      expect(captured[0], 'user/addApplicant');
+    });
+
+    test('registerApplicant memulihkan akun lewat checkIfApplicantExists saat duplikat', () async {
+      var call = 0;
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async {
+        call++;
+        if (call == 1) throw httpError(400);
+        return Response<dynamic>(
+          requestOptions: RequestOptions(path: 'x'),
+          data: {
+            'status': 200,
+            'data': {'userId': 55, 'roleType': 'Applicant'},
+          },
+        );
+      });
+
+      final error = await prod.registerApplicant(nickName: 'budi');
+
+      expect(error, isNull);
+      expect((await prod.getSession())?['userId'], '55');
+    });
+
+    test('registerApplicant gagal jaringan mengembalikan pesan dan tidak membuat sesi', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenThrow(DioException(requestOptions: RequestOptions(path: 'x')));
+
+      final error = await prod.registerApplicant(nickName: 'budi');
+
+      expect(error, contains('Pendaftaran gagal'));
+      expect(await prod.getSession(), isNull);
+    });
+
+    test('updateProfile tanpa login ditolak dengan pesan dan tidak memanggil server', () async {
+      final error = await prod.updateProfile(nickName: 'budi');
+      expect(error, contains('Masuk atau daftar'));
+      verifyNever(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')));
+    });
+
+    test('updateProfile mengirim kontrak updateUserProfile dan memperbarui sesi', () async {
+      await prod.saveSession(username: 'lama', role: 'Applicant', userId: '9');
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {'status': 200},
+              ));
+
+      final error = await prod.updateProfile(nickName: 'baru', age: '18 - 25 tahun');
+
+      expect(error, isNull);
+      expect((await prod.getSession())?['username'], 'baru');
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data'), options: captureAny(named: 'options')),
+      ).captured;
+      expect(captured[0], 'user/updateUserProfile');
+    });
+
+    test('setContentLike tanpa login ditolak tanpa memanggil server', () async {
+      final error = await prod.setContentLike(
+        node: CmsNode(contentId: 1, contentName: 'A', descriptionHtml: '', childs: const []),
+        like: true,
+      );
+      expect(error, contains('Masuk atau daftar'));
+      verifyNever(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')));
+    });
+
+    test('setContentLike mengirim kontrak likeContent / unlikeContent', () async {
+      await prod.saveSession(username: 'budi', role: 'Applicant', userId: '9');
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {'status': 200},
+              ));
+      final node = CmsNode(contentId: 28, contentName: 'Hak', descriptionHtml: '', childs: const []);
+
+      expect(await prod.setContentLike(node: node, like: true), isNull);
+      expect(await prod.setContentLike(node: node, like: false), isNull);
+
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data'), options: captureAny(named: 'options')),
+      ).captured;
+      expect(captured[0], 'cms/likeContent');
+      expect(captured[3], 'cms/unlikeContent');
+      // Produksi mengenkripsi payload: body hanya berisi `_r` dan kuncinya di header.
+      expect((captured[1] as Map).keys, ['_r']);
+      expect((captured[2] as dynamic).headers.keys, containsAll(['_1', '_2']));
+    });
+
+    test('addComment tanpa login / kosong ditolak tanpa memanggil server', () async {
+      final node = CmsNode(contentId: 1, contentName: 'A', descriptionHtml: '', childs: const []);
+      expect(await prod.addComment(node: node, comment: '   '), contains('tidak boleh kosong'));
+      expect(await prod.addComment(node: node, comment: 'halo'), contains('Masuk atau daftar'));
+      verifyNever(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')));
+    });
+
+    test('addComment mengirim kontrak addCommentToContent terenkripsi', () async {
+      await prod.saveSession(username: 'budi', role: 'Applicant', userId: '9');
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {'status': 200},
+              ));
+      final node = CmsNode(contentId: 28, contentName: 'Hak', descriptionHtml: '', childs: const []);
+      expect(await prod.addComment(node: node, comment: ' halo '), isNull);
+      final captured = verify(
+        () => dio.post(captureAny(), data: captureAny(named: 'data'), options: captureAny(named: 'options')),
+      ).captured;
+      expect(captured[0], 'cms/addCommentToContent');
+      expect((captured[1] as Map).keys, ['_r']);
+    });
+
+    test('fetchComments membaca daftar dan membuang komentar kosong', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {
+                  'status': 200,
+                  'data': [
+                    {'userId': 1, 'userName': 'Ani', 'comment': 'Terima kasih'},
+                    {'userId': 2, 'userName': 'Bo', 'comment': '  '},
+                  ],
+                },
+              ));
+      final node = CmsNode(contentId: 28, contentName: 'Hak', descriptionHtml: '', childs: const []);
+      final list = await prod.fetchComments(node);
+      expect(list.map((c) => c.userName), ['Ani']);
+    });
+
+    test('fetchComments gagal jaringan -> daftar kosong', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenThrow(httpError(500));
+      final node = CmsNode(contentId: 28, contentName: 'Hak', descriptionHtml: '', childs: const []);
+      expect(await prod.fetchComments(node), isEmpty);
+    });
+
+    test('forgotPassword: 404 menjadi pesan pengguna tidak ditemukan', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenThrow(httpError(404));
+      expect(await prod.forgotPassword('hantu'), 'Nama pengguna tidak ditemukan.');
+    });
+
+    test('forgotPassword sukses mengembalikan null', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenAnswer((_) async => Response<dynamic>(
+                requestOptions: RequestOptions(path: 'x'),
+                data: {'status': 200},
+              ));
+      expect(await prod.forgotPassword('budi'), isNull);
+    });
+
+    test('resetPassword: 400 menjadi pesan kata sandi lama salah/pernah dipakai', () async {
+      when(() => dio.post(any(), data: any(named: 'data'), options: any(named: 'options')))
+          .thenThrow(httpError(400));
+      final error = await prod.resetPassword(
+        userName: 'budi',
+        oldPassword: 'a',
+        newPassword: 'b',
+      );
+      expect(error, contains('Kata sandi lama salah'));
     });
   });
 
@@ -75,12 +442,10 @@ void main() {
     });
 
     test('submitReport menambahkan notifikasi otomatis', () async {
-      await repo.submitReport(
-        category: 'Hambatan Layanan',
-        facilityName: 'Puskesmas A',
-        region: 'Jakarta',
-        description: 'pertama',
-      );
+      await repo.saveSession(username: 'budi', role: 'user', userId: '5');
+      when(() => dio.post(any(), data: any(named: 'data')))
+          .thenAnswer((_) async => okResponse());
+      await submit();
 
       final notifications = await repo.fetchNotifications();
       expect(notifications.length, 1);
@@ -123,6 +488,21 @@ void main() {
 
       await repo.clearSession();
       expect(await repo.getSession(), isNull);
+    });
+
+    test('token disimpan di secure storage, bukan di shared_preferences', () async {
+      await repo.saveSession(username: 'budi', role: 'user', token: 'rahasia-123');
+
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString('lapor_tbc_user_session')!;
+      expect(raw.contains('rahasia-123'), isFalse);
+
+      final session = await repo.getSession();
+      expect(session?['token'], 'rahasia-123');
+      expect(repo.api.authToken, 'rahasia-123');
+
+      await repo.clearSession();
+      expect(await const FlutterSecureStorage().read(key: 'lapor_tbc_auth_token'), isNull);
     });
   });
 
@@ -184,7 +564,18 @@ void main() {
 
     setUp(() {
       prod = LaporRepository(
-        api: ApiClient(config: EnvConfig.production, dio: dio),
+        api: ApiClient(
+          config: EnvConfig(
+            env: AppEnvironment.production,
+            baseUrl: EnvConfig.production.baseUrl,
+            communityId: EnvConfig.lprCommunityId,
+            defaultLanguageId: 43,
+            whatsappHotlineUrl: EnvConfig.hotlineUrl,
+            aesPassphrase: 'test-secret',
+            encryptRequests: true,
+          ),
+          dio: dio,
+        ),
       );
     });
 

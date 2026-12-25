@@ -70,7 +70,7 @@ void main() {
     });
 
     test('post pada production mengenkripsi payload menjadi _r dengan header _1 dan _2', () async {
-      final client = ApiClient(config: EnvConfig.production, dio: dio);
+      final client = ApiClient(config: _prodWithPassphrase('test-secret'), dio: dio);
       final response = Response<dynamic>(
         requestOptions: RequestOptions(path: 'x'),
         data: {'status': 200},
@@ -101,5 +101,25 @@ void main() {
       expect(opts.headers?['_1'], isA<String>());
       expect(opts.headers?['_2'], isA<String>());
     });
+
+    test('post pada production menolak mengirim plaintext saat passphrase kosong', () async {
+      final client = ApiClient(config: _prodWithPassphrase(''), dio: dio);
+
+      await expectLater(
+        client.post('user/userLogin', data: {'userName': 'budi'}),
+        throwsA(isA<StateError>()),
+      );
+      verifyNever(() => dio.post(any(), data: any(named: 'data')));
+    });
   });
 }
+
+EnvConfig _prodWithPassphrase(String passphrase) => EnvConfig(
+      env: AppEnvironment.production,
+      baseUrl: EnvConfig.production.baseUrl,
+      communityId: EnvConfig.lprCommunityId,
+      defaultLanguageId: 43,
+      whatsappHotlineUrl: EnvConfig.hotlineUrl,
+      aesPassphrase: passphrase,
+      encryptRequests: true,
+    );

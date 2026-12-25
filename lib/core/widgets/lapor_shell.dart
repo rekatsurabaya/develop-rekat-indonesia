@@ -34,9 +34,10 @@ class LaporInnerScaffold extends StatelessWidget {
         title: Text(
           title,
           style: TextStyle(
+            fontFamily: 'Rubik',
             color: isDark ? AppColors.white : AppColors.textDark,
-            fontSize: 20,
-            fontWeight: FontWeight.w600,
+            fontSize: 22,
+            fontWeight: FontWeight.w500,
           ),
         ),
         centerTitle: true,
@@ -110,12 +111,7 @@ class _BottomNavBar extends StatelessWidget {
             surfaceTintColor: Colors.transparent,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             onSelected: controller.navigateTo,
-            icon: SvgPicture.asset(
-              'assets/icons/more.svg',
-              width: 22,
-              height: 22,
-              colorFilter: const ColorFilter.mode(AppColors.toscaGreen, BlendMode.srcIn),
-            ),
+            icon: const Icon(Icons.more_vert, color: AppColors.toscaGreen, size: 26),
             itemBuilder: (context) => [
               _popupItem(
                 value: AppRoute.connected,
@@ -162,8 +158,8 @@ class _BottomNavBar extends StatelessWidget {
         asset,
         width: 26,
         height: 26,
-        colorFilter: ColorFilter.mode(
-          active ? AppColors.coralRed : AppColors.toscaGreen,
+        colorFilter: const ColorFilter.mode(
+          AppColors.toscaGreen,
           BlendMode.srcIn,
         ),
       ),
@@ -259,8 +255,9 @@ class LaporSegmentedTabs extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+            fontFamily: 'Rubik',
+            fontSize: 15,
+            fontWeight: FontWeight.w500,
             color: selected
                 ? AppColors.white
                 : (isDark ? AppColors.darkMuted : AppColors.textMuted),
